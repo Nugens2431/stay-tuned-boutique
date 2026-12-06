@@ -1,0 +1,1 @@
+ALTER TABLE "products" ADD COLUMN "allow_note" boolean DEFAULT true NOT NULL;
