@@ -1,4 +1,18 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/**
+ * Public site address. Tolerates common hosting mistakes (missing https://, trailing slash, spaces, quotes)
+ * so a mis-typed environment variable can never break the build.
+ */
+function normalizeSiteUrl(raw: string | undefined) {
+  const v = (raw ?? "").trim().replace(/^["']|["']$/g, "").replace(/\/+$/, "");
+  if (!v) return "http://localhost:3000";
+  const withProtocol = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+  try {
+    return new URL(withProtocol).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
+}
+export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const SITE_NAME = "Stay Tuned Boutique";
 
 export const MEASUREMENT_FIELDS = [
