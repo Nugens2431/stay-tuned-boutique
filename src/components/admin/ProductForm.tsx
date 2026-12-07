@@ -7,15 +7,19 @@ import { ImageManager, type Img } from "./ImageManager";
 import { SizeChartEditor } from "./SizeChartEditor";
 import { Card, btnPrimary, btnSecondary, inputCls } from "./ui";
 import { slugify, cn } from "@/lib/utils";
+import { DRESS_ADDONS, SAREE_OPTIONS } from "@/lib/option-presets";
+import type { CustomOptionGroup } from "@/db/schema";
 
-/** One-click option templates. Prices start at ₹0 — set them per product. */
-const OPTION_PRESETS: { label: string; group: Group }[] = [
-  { label: "Padding", group: { name: "Padding", required: false, type: "chips", choices: [{ label: "Padded", priceDelta: 0 }, { label: "No pad", priceDelta: 0 }] } },
-  { label: "Zip", group: { name: "Zip", required: false, type: "chips", choices: [{ label: "Zip required", priceDelta: 0 }, { label: "Zip not required", priceDelta: 0 }] } },
+const toRupees = (g: CustomOptionGroup): Group => ({ ...g, choices: g.choices.map((c) => ({ ...c, priceDelta: c.priceDelta / 100 })) });
+
+/** One-click option templates (prices editable per product). */
+const OPTION_PRESETS: { label: string; groups: () => Group[] }[] = [
+  { label: "Dress add-ons", groups: () => [toRupees(DRESS_ADDONS)] },
+  { label: "Saree blouse & wrap", groups: () => SAREE_OPTIONS.map(toRupees) },
 ];
 
-const PRESET_SIZES = ["XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "Free size"];
-type Group = { name: string; required: boolean; hint?: string; type?: "chips" | "select" | "text"; placeholder?: string; showIf?: { group: string; choice: string } | null; choices: { label: string; priceDelta: number | string }[] };
+const PRESET_SIZES = ["XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL", "Free size"];
+type Group = { name: string; required: boolean; hint?: string; type?: "chips" | "select" | "text" | "checkboxes"; placeholder?: string; showIf?: { group: string; choice: string } | null; choices: { label: string; priceDelta: number | string }[] };
 
 export type ProductFormValue = Omit<ProductPayload, "images" | "customOptions"> & { images: Img[]; customOptions: Group[] };
 
@@ -42,7 +46,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
   const payload = JSON.stringify({ ...v, slug: v.slug || undefined, categoryId: v.categoryId || null,
     customOptions: v.customOptions.map((g) => ({ ...g, type: g.type ?? "chips", showIf: g.showIf?.group && g.showIf.choice ? g.showIf : null,
       choices: g.type === "text" ? [] : g.choices.filter((c) => c.label.trim()).map((c) => ({ label: c.label, priceDelta: Number(c.priceDelta) || 0 })) }))
-      .filter((g) => g.name.trim() && (g.type !== "chips" && g.type !== undefined ? true : g.choices.length)) });
+      .filter((g) => g.name.trim() && (g.type === "select" || g.type === "text" ? true : g.choices.length)) });
 
   const field = (label: string, el: React.ReactNode, hint?: string, cls?: string) => (
     <label className={cn("block", cls)}><span className="label">{label}</span>{el}{hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}</label>
@@ -130,8 +134,8 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
             <div className="mb-3 flex items-center justify-between"><p className="label mb-0">Customisation options</p>
               <div className="flex flex-wrap gap-2">
                 {OPTION_PRESETS.map((p) => (
-                  <button type="button" key={p.label} disabled={v.customOptions.some((g) => g.name === p.group.name)}
-                    onClick={() => set("customOptions", [...v.customOptions, structuredClone(p.group)])} className={btnSecondary}><Plus size={14} /> {p.label}</button>
+                  <button type="button" key={p.label} disabled={p.groups().some((g) => v.customOptions.some((x) => x.name === g.name))}
+                    onClick={() => set("customOptions", [...v.customOptions, ...p.groups()])} className={btnSecondary}><Plus size={14} /> {p.label}</button>
                 ))}
                 <button type="button" onClick={() => set("customOptions", [...v.customOptions, { name: "", required: false, choices: [{ label: "", priceDelta: 0 }] }])} className={btnSecondary}><Plus size={14} /> Add option</button>
               </div>
@@ -148,7 +152,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
                   <div className="mt-3 grid gap-2 sm:grid-cols-3">
                     <label className="block"><span className="text-[11px] text-muted">Display as</span>
                       <select value={g.type ?? "chips"} onChange={(e) => setGroup(i, { type: e.target.value as Group["type"] })} className={cn(inputCls, "py-1.5 text-sm")}>
-                        <option value="chips">Buttons</option><option value="select">Dropdown</option><option value="text">Typed answer</option>
+                        <option value="chips">Buttons (pick one)</option><option value="checkboxes">Checkboxes (pick any)</option><option value="select">Dropdown</option><option value="text">Typed answer</option>
                       </select></label>
                     <label className="block sm:col-span-2"><span className="text-[11px] text-muted">Show only when (optional)</span>
                       <select value={(() => { if (!g.showIf) return ""; const j = v.customOptions.findIndex((o) => o.name === g.showIf!.group); const k = j < 0 ? -1 : v.customOptions[j].choices.findIndex((c) => c.label === g.showIf!.choice); return j < 0 || k < 0 ? "" : `${j}:${k}`; })()}

@@ -1,6 +1,7 @@
 "use client";
+import { Check } from "lucide-react";
 import type { CustomOptionGroup } from "@/db/schema";
-import { isFreeText, isOptionVisible, pruneHidden } from "@/lib/options";
+import { chosenLabels, isFreeText, isMulti, isOptionVisible, MULTI_SEP, optionDelta, pruneHidden } from "@/lib/options";
 import { cn, formatINR } from "@/lib/utils";
 
 /** Renders a product's option groups. Child groups (showIf) slide in under the choice that reveals them. */
@@ -16,22 +17,44 @@ export function OptionGroups({ groups, value, onChange, missing }: {
 
   return (
     <div className="space-y-6">
-      {groups.filter((g) => isOptionVisible(g, value)).map((g) => {
+      {groups.filter((g) => isOptionVisible(g, value, groups)).map((g) => {
         const id = `opt-${g.name.replace(/\W+/g, "-").toLowerCase()}`;
         const child = !!g.showIf;
         const err = missing === g.name;
         const label = <>{g.name}{g.required && <span className="text-danger"> *</span>}</>;
         let control: React.ReactNode;
 
-        if (isFreeText(g)) {
+        if (isMulti(g)) {
+          const picked = chosenLabels(g, value[g.name]);
+          const toggle = (l: string) => {
+            const next = picked.includes(l) ? picked.filter((x) => x !== l) : [...picked, l];
+            set(g.name, g.choices.map((c) => c.label).filter((c) => next.includes(c)).join(MULTI_SEP)); // keep admin order
+          };
+          control = (
+            <div className="space-y-2">
+              {g.choices.map((c) => {
+                const on = picked.includes(c.label);
+                return (
+                  <label key={c.label} className={cn("flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-sm transition",
+                    on ? "border-deep bg-ivory" : "border-line bg-white hover:border-deep", err && !on && "border-danger")}>
+                    <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(c.label)} />
+                    <span aria-hidden className={cn("grid h-5 w-5 shrink-0 place-items-center border transition peer-focus-visible:ring-2 peer-focus-visible:ring-aqua-teal",
+                      on ? "border-deep bg-deep text-ivory" : "border-muted/70 bg-white")}>{on && <Check size={13} strokeWidth={3} />}</span>
+                    <span className="text-deep">{c.label}{price(c.priceDelta, on)}</span>
+                  </label>
+                );
+              })}
+            </div>
+          );
+        } else if (isFreeText(g)) {
           control = (
             <input id={id} value={value[g.name] ?? ""} maxLength={80} onChange={(e) => set(g.name, e.target.value)}
               placeholder={g.placeholder || `Enter ${g.name.toLowerCase()}`} className={cn("field py-2.5", err && "border-danger")} />
           );
         } else if (g.type === "select") {
           control = (
-            <select id={id} value={value[g.name] ?? ""} onChange={(e) => set(g.name, e.target.value || undefined)} className={cn("field py-2.5", err && "border-danger")}>
-              <option value="">{g.placeholder || `Select ${g.name.toLowerCase()}`}</option>
+            <select id={id} value={value[g.name] ?? ""} onChange={(e) => set(g.name, e.target.value || undefined)} className={cn("field py-3", err && "border-danger")}>
+              {!(g.required && !g.showIf) && <option value="">{g.placeholder || `Select ${g.name.toLowerCase()}`}</option>}
               {g.choices.map((c) => <option key={c.label} value={c.label}>{c.label}{c.priceDelta > 0 ? ` (+${formatINR(c.priceDelta)})` : ""}</option>)}
             </select>
           );
@@ -70,13 +93,15 @@ export function OptionGroups({ groups, value, onChange, missing }: {
 }
 
 export function optionsUnitPrice(base: number, groups: CustomOptionGroup[], value: Record<string, string>) {
-  return groups.reduce((s, g) => {
-    if (!isOptionVisible(g, value) || isFreeText(g)) return s;
-    return s + (g.choices.find((c) => c.label === value[g.name])?.priceDelta ?? 0);
-  }, base);
+  return groups.reduce((s, g) => (isOptionVisible(g, value, groups) ? s + optionDelta(g, value[g.name]) : s), base);
 }
 
 /** Returns the first visible required group without a value. */
 export function firstMissing(groups: CustomOptionGroup[], value: Record<string, string>) {
-  return groups.find((g) => g.required && isOptionVisible(g, value) && !value[g.name]?.trim());
+  return groups.find((g) => g.required && isOptionVisible(g, value, groups) && !value[g.name]?.trim());
+}
+
+/** True when the product can go straight into the bag without the customer choosing anything. */
+export function needsChoices(p: { sizes: string[]; customOptions: CustomOptionGroup[] }) {
+  return p.sizes.length > 0 || p.customOptions.some((g) => g.required && !g.showIf && !(g.type === "select" && g.choices.length));
 }

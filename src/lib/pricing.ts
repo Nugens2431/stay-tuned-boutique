@@ -5,7 +5,7 @@ import type { CartLine } from "./cart-types";
 import { CUSTOM_SIZE } from "./cart-types";
 import { getSettings } from "./settings";
 import { toPaise } from "./utils";
-import { isFreeText, isOptionVisible, pruneHidden } from "./options";
+import { chosenLabels, isFreeText, isMulti, isOptionVisible, MULTI_SEP, pruneHidden } from "./options";
 
 export type PricedLine = CartLine & { name: string; imageUrl: string | null; unitPrice: number; lineTotal: number };
 export type PricedCart = { lines: PricedLine[]; subtotal: number; shipping: number; discount: number; total: number };
@@ -36,13 +36,18 @@ export async function priceCart(lines: CartLine[]): Promise<PricedCart> {
     let unit = p.price;
     const options = pruneHidden(p.customOptions, line.options); // ignore unknown or hidden groups
     for (const group of p.customOptions) {
-      if (!isOptionVisible(group, options)) continue;
+      if (!isOptionVisible(group, options, p.customOptions)) continue;
       const chosen = options[group.name]?.trim();
       if (!chosen) { if (group.required) throw new CartError(`Please ${isFreeText(group) ? "enter" : "choose"} ${group.name.toLowerCase()} for ${p.name}.`); continue; }
       if (isFreeText(group)) { options[group.name] = chosen.slice(0, 80); continue; }
-      const choice = group.choices.find((c) => c.label === chosen);
-      if (!choice) throw new CartError(`Invalid option for ${p.name}.`);
-      unit += choice.priceDelta;
+      const labels = [...new Set(chosenLabels(group, chosen))];
+      if (!isMulti(group) && labels.length > 1) throw new CartError(`Invalid option for ${p.name}.`);
+      for (const l of labels) {
+        const choice = group.choices.find((c) => c.label === l);
+        if (!choice) throw new CartError(`Invalid option for ${p.name}.`);
+        unit += choice.priceDelta;
+      }
+      options[group.name] = labels.join(MULTI_SEP);
     }
     if (!p.allowNote) line = { ...line, note: undefined };
 

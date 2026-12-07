@@ -36,6 +36,24 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
+      {a.milestones.length > 0 && (
+        <section className="container-x py-16 lg:py-20" aria-labelledby="journey-h">
+          <div className="text-center">
+            <p className="eyebrow">Our journey</p>
+            <h2 id="journey-h" className="mt-3 text-4xl sm:text-5xl">How we got here</h2>
+            <div className="gold-rule mx-auto mt-5" />
+          </div>
+          <ol className={`relative mx-auto mt-14 grid max-w-5xl gap-10 sm:grid-cols-2 ${a.milestones.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+            {a.milestones.map((m) => (
+              <li key={m.year + m.title} className="border-t-2 border-gold pt-6">
+                <p className="font-serif text-4xl italic text-aqua-teal">{m.year}</p>
+                <h3 className="mt-2 text-2xl">{m.title}</h3>
+                {m.body && <p className="mt-2 text-sm leading-6 text-ink/75">{m.body}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {a.pillars.length > 0 && (
         <section className="mt-16 bg-deep py-20 text-ivory">
           <div className="container-x">

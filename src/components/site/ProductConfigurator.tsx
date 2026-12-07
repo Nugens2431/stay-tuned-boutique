@@ -6,7 +6,7 @@ import { useCart } from "./CartProvider";
 import { MeasurementFields } from "./MeasurementFields";
 import { SizeChart } from "./SizeChart";
 import { OptionGroups, optionsUnitPrice, firstMissing } from "./OptionGroups";
-import { isFreeText, isOptionVisible } from "@/lib/options";
+import { initialOptions, isFreeText, isMulti, isOptionVisible } from "@/lib/options";
 import { CUSTOM_SIZE } from "@/lib/cart-types";
 import { MEASUREMENT_FIELDS } from "@/lib/site";
 import type { CustomOptionGroup, Measurements, SizeChartTable } from "@/db/schema";
@@ -18,13 +18,15 @@ export type ConfiguratorProduct = {
   madeToOrder: boolean; leadTimeDays: number | null; customOptions: CustomOptionGroup[]; allowCustomMeasurements: boolean; allowNote: boolean;
 };
 
-export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }: {
+export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, onAdded, compact }: {
   product: ConfiguratorProduct; whatsapp: string; productUrl: string; sizeChart: SizeChartTable | null;
+  /** Called after a successful add (quick view closes itself). */
+  onAdded?: () => void; compact?: boolean;
 }) {
   const { add, setDrawerOpen } = useCart();
   const router = useRouter();
   const [size, setSize] = useState<string>();
-  const [options, setOptions] = useState<Record<string, string>>({});
+  const [options, setOptions] = useState<Record<string, string>>(() => initialOptions(product.customOptions));
   const [measurements, setMeasurements] = useState<Measurements>({});
   const [note, setNote] = useState("");
   const [qty, setQty] = useState(1);
@@ -34,14 +36,13 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
   const sizes = [...product.sizes, ...(product.allowCustomMeasurements ? [CUSTOM_SIZE] : [])];
   const isCustom = size === CUSTOM_SIZE;
   const unit = useMemo(() => optionsUnitPrice(product.price, product.customOptions, options), [options, product]);
-  const hasCustomisation = product.customOptions.length > 0 || product.allowNote;
-
+  
   function validate() {
     if (sizes.length && !size) return "Please choose a size.";
     if (isCustom && !measurements.bust?.trim()) return "Please enter at least your bust measurement.";
     const m = firstMissing(product.customOptions, options);
     setMissing(m?.name);
-    if (m) return `Please ${isFreeText(m) ? "enter" : m.type === "select" ? "select" : "choose"} ${m.name.toLowerCase()}.`;
+    if (m) return `Please ${isFreeText(m) ? "enter" : m.type === "select" ? "select" : isMulti(m) ? "tick" : "choose"} ${m.name.toLowerCase()}.`;
     return "";
   }
 
@@ -53,6 +54,7 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
       productId: product.id, name: product.name, slug: product.slug, image: product.image, unitPrice: unit,
       size, options, measurements: isCustom ? measurements : undefined, note: product.allowNote ? note.trim() || undefined : undefined, quantity: qty,
     });
+    onAdded?.();
     if (buyNow) { setDrawerOpen(false); router.push("/checkout"); }
   }
 
@@ -61,7 +63,7 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
     const lines = [`Hello, I am interested in ${product.name}.`, ""];
     if (sizes.length) lines.push(`Selected Size: ${size ?? "Not selected yet"}`);
     for (const g of product.customOptions) {
-      if (isOptionVisible(g, options) && options[g.name]) lines.push(`${g.name}: ${options[g.name]}`);
+      if (isOptionVisible(g, options, product.customOptions) && options[g.name]) lines.push(`${g.name}: ${options[g.name]}`);
     }
     if (isCustom) {
       const m = MEASUREMENT_FIELDS.filter((f) => measurements[f.key]).map((f) => `${f.label} ${measurements[f.key]}`);
@@ -72,8 +74,16 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
     return lines.join("\n");
   }, [product, sizes.length, size, options, isCustom, measurements, note, productUrl]);
 
+  const noteBox = product.allowNote ? (
+    <label className="block">
+          <span className="label">Customization box <span className="normal-case tracking-normal text-muted/70">(optional)</span></span>
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={compact ? 3 : 4} maxLength={500} className="field"
+            placeholder="Tell us any changes — neckline, sleeve, length, colour, fit…" />
+        </label>
+  ) : null;
+
   return (
-    <div className="space-y-8">
+    <div className={compact ? "space-y-6" : "space-y-8"}>
       {sizes.length > 0 && (
         <fieldset>
           <div className="flex items-center justify-between gap-4">
@@ -106,22 +116,11 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
         </div>
       )}
 
-      {hasCustomisation && (
-        <section aria-labelledby="customise-h" className="border-t border-line pt-7">
-          <h2 id="customise-h" className="text-2xl">Customise your piece</h2>
-          <p className="mb-5 mt-1 text-xs text-muted">Choose your preferences — we’ll make it just the way you like.</p>
-          {product.customOptions.length > 0 && (
-            <OptionGroups groups={product.customOptions} value={options} onChange={(v) => { setOptions(v); setMissing(undefined); setError(""); }} missing={missing} />
-          )}
-          {product.allowNote && (
-            <label className={cn("block", product.customOptions.length > 0 && "mt-6")}>
-              <span className="label">Customisation box <span className="normal-case tracking-normal text-muted/70">(optional)</span></span>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} className="field"
-                placeholder="Tell us any changes — neckline, sleeve, length, colour, fit…" />
-            </label>
-          )}
-        </section>
+      {product.sizes.length > 0 && noteBox}
+      {product.customOptions.length > 0 && (
+        <OptionGroups groups={product.customOptions} value={options} onChange={(v) => { setOptions(v); setMissing(undefined); setError(""); }} missing={missing} />
       )}
+      {product.sizes.length === 0 && noteBox}
 
       <div className="space-y-3 border-t border-line pt-7">
         {unit !== product.price && <p className="flex items-baseline justify-between text-sm text-muted">Total with your options <span className="font-serif text-2xl text-deep">{formatINR(unit)}</span></p>}
@@ -137,9 +136,9 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart }
         {error && <p className="text-sm text-danger" role="alert">{error}</p>}
         {whatsapp && (
           <a href={whatsappLink(whatsapp, waMessage)} target="_blank" rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#1ebe5b]">
-            <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.2c2 1.1 4.2 1.6 6.5 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm5.8 15.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z" /></svg>
-            WhatsApp chat
+            className="flex w-full items-center justify-center gap-2.5 border border-deep px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-deep transition hover:bg-deep hover:text-ivory">
+            <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true" className="text-[#25D366]"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.2c2 1.1 4.2 1.6 6.5 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm5.8 15.3c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z" /></svg>
+            Talk to a designer
           </a>
         )}
         <div className="space-y-1 text-xs text-muted">

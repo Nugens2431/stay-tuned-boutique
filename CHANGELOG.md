@@ -66,3 +66,17 @@
 ### Notes on interpretation
 - **"Select / Paste / Hide"** in the voice notes is read as the **Select Waist / Select Height** dropdowns from the reference screenshot the client shared. They are implemented and only appear after **Wrap on saree** is clicked.
 - **The "existing Stay Tuned Boutique page"** (the client's current customised-products presence) is not part of this codebase, so it couldn't be audited here. Share its link or access if it needs corrections.
+
+## v1.4 — Client corrections batch 1 (Dec 2026)
+- Header: logo moved to the left on every page; mobile menu opens from the right.
+- Scrolling offers strip above the header (Admin → Website content → Homepage → Scrolling offers strip).
+- Product cards: “Add to bag” and “Buy now”; pieces needing a size/option open a quick view.
+- Product options per client references: sizes XXXS–5XL, Customization box, “Custom add-ons” checkboxes
+  (Feeding zip +₹200, Padded +₹200, Cancan +₹999, Double layer cancan +₹1,500), “Talk to a designer” button.
+  Sarees: Size dropdown (Unstitched blouse / 32–38 Non padded or Padded) + Add on (Wrap on saree → Waist & Height, Saree falls).
+- Contact: +91 93420 91082 (phone & WhatsApp), Near High Court, Y. Othakadai, Madurai – 625107.
+- Policies rewritten: delivery 3–5 days within India; no returns, refunds or exchanges. Privacy & Terms completed.
+- About: started 2021, officially registered May 2022, journey timeline.
+- Footer: full contact column, directions link, all collections, policy links.
+- SEO: keywords, local-business structured data (Madurai address, founding year), geo tags.
+- New command: `npm run db:content` applies the above content and product options to an existing database.

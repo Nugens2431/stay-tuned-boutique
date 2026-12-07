@@ -13,7 +13,7 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return { title: { absolute: s.seo.title }, description: s.seo.description, alternates: { canonical: "/" }, openGraph: { url: "/", title: s.seo.title, description: s.seo.description } };
+  return { title: { absolute: s.seo.title }, description: s.seo.description, alternates: { canonical: "/" }, openGraph: { url: "/", title: s.seo.title, description: s.seo.description }, twitter: { title: s.seo.title, description: s.seo.description } };
 }
 
 export default async function HomePage() {

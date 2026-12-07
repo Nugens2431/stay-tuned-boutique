@@ -13,9 +13,10 @@ export type CustomOptionGroup = {
   name: string;               // e.g. "Sleeve length"
   required: boolean;
   hint?: string;              // helper text shown under the option, e.g. "Ready in 15 extra days"
-  /** chips = clickable buttons (default) · select = dropdown · text = typed answer.
+  /** chips = clickable buttons (default) · select = dropdown · text = typed answer ·
+   *  checkboxes = tick any number (add-ons; stored as "A, B").
    *  A "select" with no choices yet renders as a text box until the admin adds values. */
-  type?: "chips" | "select" | "text";
+  type?: "chips" | "select" | "text" | "checkboxes";
   /** Only show (and require/charge) this group when another group has a given choice selected. */
   showIf?: { group: string; choice: string };
   placeholder?: string;

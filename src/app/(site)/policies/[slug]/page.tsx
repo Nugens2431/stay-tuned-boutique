@@ -6,7 +6,7 @@ import { getSettings, POLICY_KEYS, type PolicyKey } from "@/lib/settings";
 import { formatINR } from "@/lib/utils";
 
 const TITLES: Record<PolicyKey, string> = {
-  shipping: "Shipping Policy", refund: "Refund Policy", exchange: "Exchange Policy", privacy: "Privacy Policy", terms: "Terms of Service",
+  shipping: "Shipping Policy", refund: "Returns & Refunds Policy", exchange: "Exchange Policy", privacy: "Privacy Policy", terms: "Terms of Service",
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +18,7 @@ const isPolicy = (s: string): s is PolicyKey => (POLICY_KEYS as readonly string[
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (!isPolicy(slug)) return {};
-  return { title: TITLES[slug], description: `${TITLES[slug]} for Stay Tuned Boutique.`, alternates: { canonical: `/policies/${slug}` } };
+  return { title: TITLES[slug], description: `${TITLES[slug]} for Stay Tuned Boutique, Madurai — shipping, payments and order terms.`, alternates: { canonical: `/policies/${slug}` } };
 }
 
 export default async function PolicyPage({ params }: Props) {
@@ -41,7 +41,13 @@ export default async function PolicyPage({ params }: Props) {
             {s.shipping.freeAbove > 0 && ` · free on orders above ${formatINR(s.shipping.freeAbove * 100)}`}.
           </p>
         )}
-        {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>) : (
+        {paragraphs.length ? paragraphs.map((p, i) => {
+          // a short first line followed by text reads as a section heading
+          const [first, ...rest] = p.split("\n");
+          return rest.length && first.length <= 60 && !/[.:]$/.test(first)
+            ? <section key={i}><h2 className="mt-8 font-serif text-2xl text-deep">{first}</h2><p className="mt-2 whitespace-pre-line">{rest.join("\n")}</p></section>
+            : <p key={i} className="whitespace-pre-line">{p}</p>;
+        }) : (
           <p>Our {TITLES[slug].toLowerCase()} is being finalised. For any questions, please <Link href="/contact" className="underline">contact us</Link>{s.contact.whatsapp && " or message us on WhatsApp"} — we’re happy to help.</p>
         )}
       </div>

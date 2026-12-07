@@ -10,6 +10,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { formatINR } from "@/lib/utils";
+import { toPublicProduct } from "@/lib/product-public";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
@@ -64,11 +65,7 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <div className="mt-8">
-              <ProductConfigurator whatsapp={s.contact.whatsapp} productUrl={url} sizeChart={chart} product={{
-                id: p.id, name: p.name, slug: p.slug, price: p.price, image: p.images[0]?.url, sizes: p.sizes, soldOutSizes: p.soldOutSizes,
-                isSoldOut: p.isSoldOut, madeToOrder: p.madeToOrder, leadTimeDays: p.leadTimeDays, customOptions: p.customOptions,
-                allowCustomMeasurements: p.allowCustomMeasurements, allowNote: p.allowNote,
-              }} />
+              <ProductConfigurator whatsapp={s.contact.whatsapp} productUrl={url} sizeChart={chart} product={toPublicProduct(p)} />
             </div>
 
             <div className="mt-10 divide-y divide-line border-y border-line">
@@ -79,7 +76,7 @@ export default async function ProductPage({ params }: Props) {
                 </details>
               )}
               <details className="group py-5">
-                <summary className={acc}>Shipping, refunds &amp; exchanges <span className="text-gold transition group-open:rotate-45">+</span></summary>
+                <summary className={acc}>Shipping &amp; returns <span className="text-gold transition group-open:rotate-45">+</span></summary>
                 <p className="mt-4 text-sm leading-6 text-ink/80">
                   {s.shipping.note && <>{s.shipping.note} </>}
                   Read our <Link href="/policies/shipping" className="underline">shipping</Link>, <Link href="/policies/refund" className="underline">refund</Link> and <Link href="/policies/exchange" className="underline">exchange</Link> policies.

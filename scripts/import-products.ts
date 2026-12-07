@@ -13,6 +13,7 @@ import { and, eq, like, inArray } from "drizzle-orm";
 import pg from "pg";
 import * as schema from "../src/db/schema";
 import type { CustomOptionGroup } from "../src/db/schema";
+import { SAREE_OPTIONS } from "../src/lib/option-presets";
 
 const url = process.env.DATABASE_URL!;
 const pool = new pg.Pool({ connectionString: url, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
@@ -39,25 +40,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
 const XS_2XL = ["XS", "S", "M", "L", "XL", "XXL"];
 const XS_3XL = [...XS_2XL, "3XL"];
 
-const STITCH = "Stitch blouse";
-const WRAP = "Wrap on saree (+15 days)";
-const SAREE_OPTIONS: CustomOptionGroup[] = [
-  { name: "Blouse", required: true, type: "chips",
-    choices: [{ label: "Unstitched blouse piece", priceDelta: 0 }, { label: STITCH, priceDelta: R(1400) }] },
-  // opens when "Stitch blouse" is clicked
-  { name: "Blouse size", required: true, type: "chips", showIf: { group: "Blouse", choice: STITCH },
-    hint: "Need another size or a custom fit? Add your measurements in the customisation box.",
-    choices: ["32", "34", "36", "38"].map((s) => ({ label: s, priceDelta: 0 })) },
-  { name: "Padding", required: true, type: "chips", showIf: { group: "Blouse", choice: STITCH },
-    choices: [{ label: "Non-padded", priceDelta: 0 }, { label: "Padded", priceDelta: R(250) }] },
-  { name: "Falls", required: false, type: "chips", hint: "Charged extra — our team will confirm the amount before dispatch.",
-    choices: [{ label: "Add falls", priceDelta: 0 }] },
-  { name: "Wrap on saree", required: false, type: "chips", hint: "Pre-draped and ready to wear. Charges are confirmed by our designer.",
-    choices: [{ label: WRAP, priceDelta: 0 }] },
-  // open when "Wrap on saree" is clicked — values to be supplied by the client (shown as text boxes until then)
-  { name: "Waist", required: true, type: "select", placeholder: "Select waist (inches)", showIf: { group: "Wrap on saree", choice: WRAP }, choices: [] },
-  { name: "Height", required: true, type: "select", placeholder: "Select height", showIf: { group: "Wrap on saree", choice: WRAP }, choices: [] },
-];
+// Saree options live in src/lib/option-presets.ts (also applied to existing products by `npm run db:content`).
 
 type Item = {
   slug: string; name: string; cat: string; price: number | null; images: number; status?: "active" | "draft";

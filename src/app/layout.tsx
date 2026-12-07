@@ -5,7 +5,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — Custom Kurtis, Anarkalis & Ethnic Wear`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} — Custom Maxi Dresses & Ethnic Wear, Madurai`, template: `%s | ${SITE_NAME}` },
+  description: "Handcrafted, customised women’s wear from Madurai since 2021 — maxi dresses, Anarkalis, suit sets and sarees. Sizes XXXS to 5XL.",
+  creator: SITE_NAME, publisher: SITE_NAME, category: "Fashion",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_IN", images: ["/brand/og-default.jpg"] },
   twitter: { card: "summary_large_image" },

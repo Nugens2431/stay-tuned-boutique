@@ -13,7 +13,7 @@ function F({ label, children, cls }: { label: string; children: React.ReactNode;
 }
 
 const SECTIONS = ["Homepage", "Banners", "About page", "Contact & social", "Shipping", "Policies", "Size chart", "Testimonials", "SEO"] as const;
-const POLICY_LABELS: Record<PolicyKey, string> = { shipping: "Shipping policy", refund: "Refund policy", exchange: "Exchange policy", privacy: "Privacy policy", terms: "Terms of service" };
+const POLICY_LABELS: Record<PolicyKey, string> = { shipping: "Shipping policy", refund: "Returns & refunds policy", exchange: "Exchange policy", privacy: "Privacy policy", terms: "Terms of service" };
 
 export function ContentForm({ initial }: { initial: SiteSettings }) {
   const [s, setS] = useState(initial);
@@ -40,9 +40,17 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
 
       {tab === "Homepage" && (
         <div className="space-y-6">
-          <Card title="Announcement bar">
-            <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={s.announcement.enabled} onChange={(e) => up("announcement", { enabled: e.target.checked })} className="accent-deep" /> Show announcement bar</label>
-            <input value={s.announcement.text} onChange={(e) => up("announcement", { text: e.target.value })} className={inputCls} maxLength={140} />
+          <Card title="Scrolling offers strip" action={<button type="button" disabled={s.announcement.messages.length >= 8} onClick={() => up("announcement", { messages: [...s.announcement.messages, ""] })} className={btnSecondary}><Plus size={14} /> Add message</button>}>
+            <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={s.announcement.enabled} onChange={(e) => up("announcement", { enabled: e.target.checked })} className="accent-deep" /> Show the strip above the header</label>
+            <div className="space-y-2">
+              {s.announcement.messages.map((m, i) => (
+                <div key={i} className="flex gap-2">
+                  <input value={m} maxLength={90} onChange={(e) => up("announcement", { messages: s.announcement.messages.map((x, j) => (j === i ? e.target.value : x)) })} placeholder="e.g. Festive offer — 10% off all maxi dresses" className={inputCls} />
+                  <button type="button" onClick={() => up("announcement", { messages: s.announcement.messages.filter((_, j) => j !== i) })} className="p-2 text-danger" aria-label="Remove message"><Trash2 size={15} /></button>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-muted">Messages scroll continuously and pause when a visitor hovers. Keep each one short.</p>
           </Card>
           <Card title="Hero slides" action={<button type="button" disabled={s.hero.slides.length >= 5} onClick={() => up("hero", { slides: [...s.hero.slides, { eyebrow: "", title: "New slide", subtitle: "", ctaLabel: "Shop now", ctaHref: "/shop", image: "/placeholders/p1.jpg" }] })} className={btnSecondary}><Plus size={14} /> Add slide</button>}>
             <div className="space-y-5">
@@ -154,6 +162,21 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
               </div>
             </div>
           </Card>
+          <Card title="Our journey (timeline)" action={<button type="button" disabled={s.about.milestones.length >= 6} onClick={() => up("about", { milestones: [...s.about.milestones, { year: "", title: "", body: "" }] })} className={btnSecondary}><Plus size={14} /> Add</button>}>
+            <div className="space-y-3">
+              {s.about.milestones.map((m, i) => {
+                const setM = (v: Partial<typeof m>) => up("about", { milestones: s.about.milestones.map((x, j) => (j === i ? { ...x, ...v } : x)) });
+                return (
+                  <div key={i} className="grid gap-2 rounded-md border border-line p-3 sm:grid-cols-[120px_200px_1fr_auto]">
+                    <input value={m.year} onChange={(e) => setM({ year: e.target.value })} placeholder="Year" className={inputCls} />
+                    <input value={m.title} onChange={(e) => setM({ title: e.target.value })} placeholder="Title" className={inputCls} />
+                    <input value={m.body} onChange={(e) => setM({ body: e.target.value })} placeholder="Short description" className={inputCls} />
+                    <button type="button" onClick={() => up("about", { milestones: s.about.milestones.filter((_, j) => j !== i) })} className="p-2 text-danger" aria-label="Remove"><Trash2 size={15} /></button>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
           <Card title="Our promise (highlights)" action={<button type="button" disabled={s.about.pillars.length >= 6} onClick={() => up("about", { pillars: [...s.about.pillars, { title: "", body: "" }] })} className={btnSecondary}><Plus size={14} /> Add</button>}>
             <div className="space-y-3">
               {s.about.pillars.map((pl, i) => (
@@ -201,6 +224,19 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
             <F label={`Title (${s.seo.title.length}/65)`}><input maxLength={70} value={s.seo.title} onChange={(e) => up("seo", { title: e.target.value })} className={inputCls} /></F>
             <F label={`Description (${s.seo.description.length}/160)`}><textarea rows={3} maxLength={170} value={s.seo.description} onChange={(e) => up("seo", { description: e.target.value })} className={inputCls} /></F>
             <div className="rounded-md bg-ivory/50 p-4"><p className="text-lg text-[#1a0dab]">{s.seo.title}</p><p className="mt-1 text-sm text-muted">{s.seo.description}</p></div>
+            <F label="Search keywords (comma separated)"><textarea rows={3} value={s.seo.keywords} onChange={(e) => up("seo", { keywords: e.target.value })} className={inputCls} /></F>
+          </div>
+        </Card>
+      )}
+      {tab === "SEO" && (
+        <Card title="Business listing for Google">
+          <p className="mb-4 text-sm text-muted">Helps Google show the boutique for local searches like “boutique in Madurai”.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <F label="Street / area" cls="sm:col-span-2"><input value={s.seo.address.street} onChange={(e) => up("seo", { address: { ...s.seo.address, street: e.target.value } })} className={inputCls} /></F>
+            <F label="City"><input value={s.seo.address.city} onChange={(e) => up("seo", { address: { ...s.seo.address, city: e.target.value } })} className={inputCls} /></F>
+            <F label="State"><input value={s.seo.address.region} onChange={(e) => up("seo", { address: { ...s.seo.address, region: e.target.value } })} className={inputCls} /></F>
+            <F label="PIN code"><input value={s.seo.address.postalCode} onChange={(e) => up("seo", { address: { ...s.seo.address, postalCode: e.target.value } })} className={inputCls} /></F>
+            <F label="Year founded"><input value={s.seo.foundingDate} onChange={(e) => up("seo", { foundingDate: e.target.value })} className={inputCls} /></F>
           </div>
         </Card>
       )}

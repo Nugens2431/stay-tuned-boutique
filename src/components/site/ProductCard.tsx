@@ -1,10 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { formatINR } from "@/lib/utils";
+import { toPublicProduct } from "@/lib/product-public";
+import { CardActions } from "./CardActions";
+import type { CustomOptionGroup, SizeChartTable } from "@/db/schema";
 
 export type CardProduct = {
-  name: string; slug: string; price: number; compareAtPrice: number | null; madeToOrder: boolean; isSoldOut: boolean; leadTimeDays?: number | null;
-  images: { url: string; alt: string | null }[];
+  id: string; name: string; slug: string; price: number; compareAtPrice: number | null; madeToOrder: boolean; isSoldOut: boolean; leadTimeDays: number | null;
+  sizes: string[]; soldOutSizes: string[]; customOptions: CustomOptionGroup[]; allowCustomMeasurements: boolean; allowNote: boolean;
+  sizeChart: SizeChartTable | null; images: { url: string; alt: string | null }[];
 };
 
 export function ProductCard({ product, priority }: { product: CardProduct; priority?: boolean }) {
@@ -13,6 +17,7 @@ export function ProductCard({ product, priority }: { product: CardProduct; prior
     ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
   const soldOut = product.isSoldOut;
   return (
+    <div className="flex h-full flex-col">
     <Link href={`/product/${product.slug}`} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden bg-ivory">
         {a ? (
@@ -36,5 +41,7 @@ export function ProductCard({ product, priority }: { product: CardProduct; prior
         </p>
       </div>
     </Link>
+    <div className="mt-auto"><CardActions product={toPublicProduct(product)} sizeChart={product.sizeChart?.rows.length ? product.sizeChart : null} /></div>
+    </div>
   );
 }

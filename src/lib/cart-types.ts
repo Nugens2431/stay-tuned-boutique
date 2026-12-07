@@ -10,7 +10,7 @@ export const measurementsSchema = z.object({
 export const cartLineSchema = z.object({
   productId: z.string().uuid(),
   size: z.string().max(40).optional(),
-  options: z.record(z.string().max(60), z.string().max(80)).default({}),
+  options: z.record(z.string().max(60), z.string().max(300)).default({}),
   measurements: measurementsSchema.optional(),
   note: z.string().trim().max(500).optional(),
   quantity: z.number().int().min(1).max(20),
