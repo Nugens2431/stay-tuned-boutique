@@ -20,4 +20,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Deploy
-        run: railway up --service="${{ secrets.RAILWAY_SERVICE_ID }}" --ci
+        run: railway up --service="stay-tuned-boutique" --ci
