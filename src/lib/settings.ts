@@ -4,9 +4,9 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 
 import type { SizeChartTable } from "@/db/schema";
-import { CLIENT_ABOUT, CLIENT_ANNOUNCEMENTS, CLIENT_BRAND_INTRO_BODY, CLIENT_CONTACT, CLIENT_POLICIES, CLIENT_SEO, CLIENT_SHIPPING_NOTE } from "./site-content";
+import { CLIENT_HERO, CLIENT_ABOUT, CLIENT_ANNOUNCEMENTS, CLIENT_BRAND_INTRO_BODY, CLIENT_CONTACT, CLIENT_POLICIES, CLIENT_SEO, CLIENT_SHIPPING_NOTE } from "./site-content";
 
-export type HeroSlide = { eyebrow: string; title: string; subtitle: string; ctaLabel: string; ctaHref: string; image: string };
+export type HeroSlide = { eyebrow: string; title: string; subtitle: string; ctaLabel: string; ctaHref: string; image: string; imageAlt?: string };
 export type PromoBanner = {
   enabled: boolean; placement: "after-collections" | "before-latest"; theme: "dark" | "light";
   eyebrow: string; title: string; subtitle: string; ctaLabel: string; ctaHref: string; image: string;
@@ -40,12 +40,7 @@ export type SiteSettings = {
  */
 export const DEFAULT_SETTINGS: SiteSettings = {
   announcement: { enabled: true, text: "", messages: CLIENT_ANNOUNCEMENTS },
-  hero: {
-    slides: [
-      { eyebrow: "Made to measure", title: "Custom maxi dresses, designed around you", subtitle: "Handcrafted, comfortable and finished to your size and style.", ctaLabel: "Start a custom order", ctaHref: "/custom-orders", image: "/products/lime-silk-anarkali-dupatta-1.jpg" },
-      { eyebrow: "The boutique edit", title: "Tradition, tailored to you", subtitle: "Suit sets, Anarkalis and embroidered pieces — premium fabrics, personal finish.", ctaLabel: "Shop the collection", ctaHref: "/shop", image: "/products/chanderi-silk-suit-set-1.jpg" },
-    ],
-  },
+  hero: { slides: CLIENT_HERO },
   brandIntro: {
     eyebrow: "Our story",
     title: "Handcrafted for you, finished with care",

@@ -56,7 +56,7 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
             <div className="space-y-5">
               {s.hero.slides.map((sl, i) => (
                 <div key={i} className="grid gap-5 rounded-md border border-line p-4 md:grid-cols-[180px_1fr]">
-                  <div><SingleImageField folder="content" defaultValue={sl.image} onChange={(u) => setSlide(i, { image: u })} aspect="aspect-[16/10]" /><p className="mt-1 text-[11px] text-muted">Landscape, 2400×1400 px ideal</p></div>
+                  <div><SingleImageField folder="content" defaultValue={sl.image} onChange={(u) => setSlide(i, { image: u })} aspect="aspect-[3/4]" /><p className="mt-1 text-[11px] text-muted">Portrait (3:4), full-length model, 1200×1600 px ideal</p></div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <F label="Small heading"><input value={sl.eyebrow} onChange={(e) => setSlide(i, { eyebrow: e.target.value })} className={inputCls} /></F>
                     <F label="Main heading"><input value={sl.title} onChange={(e) => setSlide(i, { title: e.target.value })} className={inputCls} /></F>

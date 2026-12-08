@@ -1,8 +1,8 @@
 /**
  * Applies the client's confirmed content (Dec 2026) to the live database:
  *   npm run db:content
- * - Website content: contact details, offers strip, About page & journey, policies, shipping note, SEO.
- *   Other content (hero, banners, testimonials, social links, email, hours, size chart) is left as it is.
+ * - Website content: hero slides, contact details, offers strip, About page & journey, policies, shipping note, SEO.
+ *   Other content (banners, testimonials, social links, email, hours, size chart) is left as it is.
  * - Products:
  *   · Maxi dresses, Anarkalis, suit sets, kurtis, embroidered dresses → “Custom add-ons” (feeding zip, padded, cancan,
  *     double layer cancan) + customization box. Sizes XXXS–5XL are added only where a product has no sizes yet.
@@ -15,7 +15,7 @@ import { eq, inArray } from "drizzle-orm";
 import pg from "pg";
 import * as schema from "../src/db/schema";
 import type { CustomOptionGroup } from "../src/db/schema";
-import { CLIENT_ABOUT, CLIENT_ANNOUNCEMENTS, CLIENT_BRAND_INTRO_BODY, CLIENT_CONTACT, CLIENT_POLICIES, CLIENT_SEO, CLIENT_SHIPPING_NOTE } from "../src/lib/site-content";
+import { CLIENT_HERO, CLIENT_ABOUT, CLIENT_ANNOUNCEMENTS, CLIENT_BRAND_INTRO_BODY, CLIENT_CONTACT, CLIENT_POLICIES, CLIENT_SEO, CLIENT_SHIPPING_NOTE } from "../src/lib/site-content";
 import { DRESS_ADDONS, DRESS_SIZES, SAREE_OPTIONS } from "../src/lib/option-presets";
 
 const url = process.env.DATABASE_URL!;
@@ -38,6 +38,7 @@ async function updateSettings() {
 
   const value = {
     ...cur,
+    hero: { slides: CLIENT_HERO },
     announcement: { ...pick("announcement"), enabled: true, text: "", messages: CLIENT_ANNOUNCEMENTS },
     contact: { email: "", hours: "", mapEmbedUrl: "", ...pick("contact"), ...CLIENT_CONTACT },
     about: { ...pick("about"), eyebrow: CLIENT_ABOUT.eyebrow, title: CLIENT_ABOUT.title, intro: CLIENT_ABOUT.intro, milestones: CLIENT_ABOUT.milestones },

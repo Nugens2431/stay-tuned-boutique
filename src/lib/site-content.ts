@@ -10,6 +10,16 @@ export const CLIENT_CONTACT = {
   address: "Near High Court, Y. Othakadai,\nMadurai – 625107, Tamil Nadu",
 };
 
+/** Home page hero. Portrait photos (3:4) — the model is shown in full beside the text. */
+export const CLIENT_HERO = [
+  { eyebrow: "Made to measure", title: "Custom pieces, designed around you", subtitle: "Handcrafted, comfortable and finished to your size and style — XXXS to 5XL or your own measurements.",
+    ctaLabel: "Start a custom order", ctaHref: "/custom-orders", image: "/hero/hero-custom-suit.jpg", imageAlt: "Model in an orange printed kurta set with dupatta" },
+  { eyebrow: "The festive edit", title: "Tradition, tailored to you", subtitle: "Half sarees, suit sets and Anarkalis in premium fabrics, finished with a personal touch.",
+    ctaLabel: "Shop the collection", ctaHref: "/shop", image: "/hero/hero-half-saree.jpg", imageAlt: "Model in a cream lotus-print half saree with a purple blouse" },
+  { eyebrow: "Little ones", title: "Made for little moments", subtitle: "Festive and everyday traditional wear for kids — comfortable, playful and made with care.",
+    ctaLabel: "Shop kids wear", ctaHref: "/collections/kids-wear", image: "/hero/hero-kids.jpg", imageAlt: "Girl in a blue top and skirt set with yellow striped frills" },
+];
+
 export const CLIENT_ANNOUNCEMENTS = [
   "Customised to your size — XXXS to 5XL",
   "Handcrafted in Madurai since 2021",

@@ -5,7 +5,8 @@ import { db, schema } from "@/db";
 import { upsertCustomer } from "@/lib/customers";
 import { rateLimit } from "@/lib/rate-limit";
 import { uploadImage, UploadError } from "@/lib/storage";
-import { sendEmail, emailShell, esc } from "@/lib/email";
+import { sendEmail, emailShell, esc, detailsTable, measurementsTable, notifyRecipients, button } from "@/lib/email";
+import { getSettings } from "@/lib/settings";
 import { normalizePhone } from "@/lib/utils";
 import { MEASUREMENT_FIELDS, SITE_URL } from "@/lib/site";
 import type { Measurements } from "@/db/schema";
@@ -65,11 +66,7 @@ export async function submitEnquiry(_: FormState, fd: FormData): Promise<FormSta
       measurements: hasMeasurements ? measurements : null, referenceImages,
     }).returning({ id: schema.enquiries.id });
 
-    const owner = process.env.ORDER_NOTIFY_EMAIL;
-    if (owner) {
-      void sendEmail(owner, `New ${d.type === "custom_order" ? "custom order" : ""} enquiry from ${d.name}`, emailShell("New enquiry",
-        `<p><b>${esc(d.name)}</b> · ${esc(phone)}${d.email ? ` · ${esc(d.email)}` : ""}</p><p style="white-space:pre-line">${esc(d.message)}</p><p><a href="${SITE_URL}/admin/enquiries/${enq.id}">Open in admin</a></p>`));
-    }
+    await sendEnquiryEmails({ ...d, phone, id: enq.id, productName: product?.name, productSlug: d.productSlug, measurements: hasMeasurements ? measurements : null, referenceImages });
     return { ok: true, message: d.type === "custom_order"
       ? "Thank you! We’ve received your custom order request and will get in touch soon to discuss the design and quote."
       : "Thank you for reaching out. We’ll get back to you shortly." };
@@ -77,4 +74,43 @@ export async function submitEnquiry(_: FormState, fd: FormData): Promise<FormSta
     console.error("[enquiry]", e);
     return { ok: false, message: "Something went wrong. Please try again or message us on WhatsApp." };
   }
+}
+
+const TYPE_LABEL = { general: "General enquiry", custom_order: "Custom order request", product: "Product enquiry" } as const;
+
+/** Boutique gets every detail (reply goes straight to the customer); the customer gets a confirmation if they left an email. */
+async function sendEnquiryEmails(e: z.infer<typeof base> & {
+  id: string; phone: string; productName?: string; measurements: Measurements | null; referenceImages: string[];
+}) {
+  const label = TYPE_LABEL[e.type];
+  const details = detailsTable([
+    ["Type", label], ["Name", e.name], ["Phone", e.phone], ["Email", e.email], ["Product", e.productName], ["Subject", e.subject],
+    ["Garment", e.garmentType], ["Occasion", e.occasion], ["Budget", e.budget], ["Needed by", e.requiredBy],
+  ]);
+  const message = `<p style="margin:16px 0 4px;color:#7a8486">Message</p><p style="white-space:pre-line;margin:0">${esc(e.message)}</p>`;
+  const meas = e.measurements ? `<p style="margin:18px 0 0;color:#7a8486">Measurements (inches)</p>${measurementsTable(e.measurements)}` : "";
+  const imgs = e.referenceImages.length
+    ? `<p style="margin:18px 0 6px;color:#7a8486">Reference images</p>${e.referenceImages.map((u) => `<a href="${u}"><img src="${u}" alt="Reference" width="160" style="width:160px;height:auto;margin:0 8px 8px 0;border:1px solid #eee"></a>`).join("")}`
+    : "";
+  const wa = `https://wa.me/91${e.phone.replace(/\D/g, "").slice(-10)}`;
+
+  const owners = await notifyRecipients();
+  const jobs: Promise<unknown>[] = [];
+  if (owners.length) {
+    jobs.push(sendEmail(owners, `${label} — ${e.name}${e.productName ? ` · ${e.productName}` : ""}`, emailShell(`New ${label.toLowerCase()}`,
+      `${details}${message}${meas}${imgs}${button(`${SITE_URL}/admin/enquiries/${e.id}`, "Open in admin")}<p style="font-size:13px">Or reply on <a href="${wa}" style="color:#0B6B74">WhatsApp</a>${e.email ? " — replying to this email goes straight to the customer" : ""}.</p>`),
+      { replyTo: e.email || undefined }));
+  }
+  if (e.email) {
+    const { contact } = await getSettings();
+    jobs.push(sendEmail(e.email, e.type === "custom_order" ? "We’ve received your custom order request — Stay Tuned Boutique" : "Thanks for contacting Stay Tuned Boutique",
+      emailShell(`Thank you, ${esc(e.name.split(" ")[0])}`,
+        `<p>${e.type === "custom_order"
+          ? "We’ve received your custom order request. Our designer will contact you soon to discuss the design, fabric and quote."
+          : "We’ve received your message and will get back to you shortly."}</p>
+        <p style="margin:18px 0 4px;color:#7a8486">What you sent us</p>${detailsTable([["Product", e.productName], ["Garment", e.garmentType], ["Occasion", e.occasion], ["Needed by", e.requiredBy]])}<p style="white-space:pre-line;margin:0">${esc(e.message)}</p>
+        ${contact.whatsapp ? button(`https://wa.me/91${contact.whatsapp.replace(/\D/g, "").slice(-10)}`, "Chat with us on WhatsApp") : ""}`),
+      { replyTo: owners[0] }));
+  }
+  await Promise.allSettled(jobs);
 }

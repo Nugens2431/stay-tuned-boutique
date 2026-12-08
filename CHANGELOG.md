@@ -80,3 +80,13 @@
 - Footer: full contact column, directions link, all collections, policy links.
 - SEO: keywords, local-business structured data (Madurai address, founding year), geo tags.
 - New command: `npm run db:content` applies the above content and product options to an existing database.
+
+## v1.5 — Hero, emails, footer (Dec 2026)
+- Hero rebuilt as a split layout: copy on the left, full-length model on the right (no chest crop, no text over the photo);
+  photo-first on mobile. New slides: orange suit set, lotus half saree, kids set. Prev/next arrows; pauses on hover.
+- Emails for every form (needs Resend): contact / custom order / product enquiries → full details, measurements and
+  reference photos to the boutique (reply goes to the customer) + confirmation to the customer. Orders → itemised
+  confirmation to the customer + full order (options, notes, address, measurements) to the boutique.
+  Recipient: ORDER_NOTIFY_EMAIL (comma-separated) or the contact email in Admin.
+- Footer: icon badges for phone, WhatsApp, email, hours (none on address); Instagram/Facebook/YouTube icons;
+  smaller “Since 2021”.
