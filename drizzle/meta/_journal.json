@@ -29,6 +29,13 @@
       "when": 1796468531695,
       "tag": "0003_soldout_sizechart",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796883635513,
+      "tag": "0004_reviews",
+      "breakpoints": true
     }
   ]
 }

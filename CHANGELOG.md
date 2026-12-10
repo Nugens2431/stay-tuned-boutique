@@ -90,3 +90,15 @@
   Recipient: ORDER_NOTIFY_EMAIL (comma-separated) or the contact email in Admin.
 - Footer: icon badges for phone, WhatsApp, email, hours (none on address); Instagram/Facebook/YouTube icons;
   smaller “Since 2021”.
+
+## v1.6 — Customer reviews (Dec 2026)
+- New `reviews` table (migration 0004, applied automatically on deploy).
+- /reviews page: average rating, 5→1 star breakdown, all published reviews, write-a-review form.
+- Product pages: star rating under the title, reviews section with form, Google rich-result markup
+  (aggregateRating + reviews) only when real published reviews exist.
+- Homepage “From our clients”: shows real 4–5★ published reviews (featured first), with average rating.
+- Website reviews start as Pending; boutique gets an email; “Verified buyer” badge when the phone matches a paid order
+  (phone is never shown publicly). Honeypot + rate limit against spam.
+- Admin → Reviews: Publish / Hide / Delete, feature on homepage, public replies, and “Add a review you received”
+  for genuine WhatsApp / Instagram / Google / in-store reviews (requires confirming the customer’s permission).
+- Header: Reviews link; desktop menu now switches to the mobile menu below 1280px so links never wrap.

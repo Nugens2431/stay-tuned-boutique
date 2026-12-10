@@ -1,171 +1,144 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { Scissors, Sparkles, Gem, Feather, ArrowRight } from "lucide-react";
-import { HeroSlider } from "@/components/site/HeroSlider";
-import { ProductCard } from "@/components/site/ProductCard";
-import { SectionHeading } from "@/components/site/SectionHeading";
-import { getStockedCategories, getProducts } from "@/lib/catalog";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getProductBySlug, getRelated } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
-import { PromoBanner } from "@/components/site/PromoBanner";
+import { ProductGallery } from "@/components/site/ProductGallery";
+import { ProductConfigurator } from "@/components/site/ProductConfigurator";
+import { ProductCard } from "@/components/site/ProductCard";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { JsonLd } from "@/components/site/JsonLd";
+import { RatingLine, ReviewList, ReviewSummaryCard } from "@/components/site/Reviews";
+import { ReviewForm } from "@/components/site/ReviewForm";
+import { getApprovedReviews, getReviewSummary } from "@/lib/reviews";
+import { SITE_URL } from "@/lib/site";
+import { formatINR } from "@/lib/utils";
+import { toPublicProduct } from "@/lib/product-public";
 
+type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSettings();
-  return { title: { absolute: s.seo.title }, description: s.seo.description, alternates: { canonical: "/" }, openGraph: { url: "/", title: s.seo.title, description: s.seo.description }, twitter: { title: s.seo.title, description: s.seo.description } };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const p = await getProductBySlug((await params).slug);
+  if (!p) return { title: "Product not found", robots: { index: false } };
+  const description = p.seoDescription || p.shortDescription || p.description?.slice(0, 155) || undefined;
+  return {
+    title: p.seoTitle || p.name,
+    description,
+    alternates: { canonical: `/product/${p.slug}` },
+    openGraph: { type: "website", url: `/product/${p.slug}`, title: p.name, description, images: p.images.slice(0, 1).map((i) => ({ url: i.url, alt: i.alt ?? p.name })) },
+  };
 }
 
-export default async function HomePage() {
-  const [s, categories, featured, latest] = await Promise.all([
-    getSettings(), getStockedCategories(),
-    getProducts({ featured: true, limit: 4 }),
-    getProducts({ newArrivals: true, sort: "new", limit: 8 }),
-  ]);
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const [p, s] = await Promise.all([getProductBySlug(slug), getSettings()]);
+  if (!p) notFound();
+  const [related, summary, reviews] = await Promise.all([getRelated(p.id, p.categoryId), getReviewSummary(p.id), getApprovedReviews({ productId: p.id, limit: 20 })]);
+  const url = `${SITE_URL}/product/${p.slug}`;
+  const off = p.compareAtPrice && p.compareAtPrice > p.price ? Math.round((1 - p.price / p.compareAtPrice) * 100) : 0;
+  const details = (p.details ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const chart = p.sizeChart?.rows.length ? p.sizeChart : s.sizeChart.rows.length ? s.sizeChart : null;
+  const acc = "flex cursor-pointer list-none items-center justify-between text-[12px] font-medium uppercase tracking-[0.2em] text-deep";
 
   return (
     <>
-      <HeroSlider slides={s.hero.slides} />
+      <div className="container-x py-8 lg:py-12">
+        <Breadcrumbs items={[
+          ...(p.category ? [{ name: p.category.name, href: `/collections/${p.category.slug}` }] : [{ name: "Shop", href: "/shop" }]),
+          { name: p.name },
+        ]} />
+        <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start"><ProductGallery images={p.images} name={p.name} /></div>
+          <div className="min-w-0">
+            {p.category && <p className="eyebrow">{p.category.name}</p>}
+            <h1 className="mt-3 text-4xl leading-[1.08] sm:text-5xl">{p.name}</h1>
+            {summary.count > 0 && <div className="mt-3"><RatingLine summary={summary} /></div>}
+            <p className="mt-4 flex flex-wrap items-baseline gap-3">
+              <span className="text-2xl text-deep">{formatINR(p.price)}</span>
+              {off > 0 && <><span className="text-sm text-muted line-through">{formatINR(p.compareAtPrice!)}</span><span className="bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rich">{off}% off</span></>}
+              {p.isSoldOut && <span className="bg-rich px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.15em] text-ivory">Sold out</span>}
+            </p>
+            {p.shortDescription && <p className="mt-5 text-[15px] leading-7 text-ink/80">{p.shortDescription}</p>}
 
-      {/* value props */}
-      <section className="border-b border-line bg-ivory">
-        <div className="container-x grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
-          {[
-            [Sparkles, "Handcrafted", "Finished by hand"],
-            [Gem, "Premium quality", "Fabrics chosen with care"],
-            [Feather, "Comfort first", "Easy, breathable fits"],
-            [Scissors, "Made to measure", "Your size, your details"],
-          ].map(([Icon, t, d]) => {
-            const I = Icon as typeof Scissors;
-            return (
-              <div key={t as string} className="flex items-center justify-center gap-3 px-2 text-center lg:justify-start lg:text-left">
-                <I className="hidden shrink-0 text-gold sm:block" size={26} strokeWidth={1.2} />
-                <div><p className="font-serif text-lg leading-tight text-deep">{t as string}</p><p className="text-xs text-muted">{d as string}</p></div>
-              </div>
-            );
-          })}
+            {p.description && (
+              <section className="mt-7 border-t border-line pt-6" aria-labelledby="desc-h">
+                <h2 id="desc-h" className="text-[12px] font-medium uppercase tracking-[0.2em] text-deep">Description</h2>
+                <div className="prose-stb mt-3 whitespace-pre-line">{p.description}</div>
+              </section>
+            )}
+
+            <div className="mt-8">
+              <ProductConfigurator whatsapp={s.contact.whatsapp} productUrl={url} sizeChart={chart} product={toPublicProduct(p)} />
+            </div>
+
+            <div className="mt-10 divide-y divide-line border-y border-line">
+              {details.length > 0 && (
+                <details className="group py-5">
+                  <summary className={acc}>Details &amp; care <span className="text-gold transition group-open:rotate-45">+</span></summary>
+                  <ul className="mt-4 space-y-2 text-sm text-ink/80">{details.map((d) => <li key={d} className="flex gap-3"><span className="mt-2.5 h-px w-3 shrink-0 bg-gold" />{d}</li>)}</ul>
+                </details>
+              )}
+              <details className="group py-5">
+                <summary className={acc}>Shipping &amp; returns <span className="text-gold transition group-open:rotate-45">+</span></summary>
+                <p className="mt-4 text-sm leading-6 text-ink/80">
+                  {s.shipping.note && <>{s.shipping.note} </>}
+                  Read our <Link href="/policies/shipping" className="underline">shipping</Link>, <Link href="/policies/refund" className="underline">refund</Link> and <Link href="/policies/exchange" className="underline">exchange</Link> policies.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="reviews" className="scroll-mt-28 border-t border-line py-16 lg:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-[340px_1fr] lg:gap-16">
+          <div>
+            <h2 className="text-4xl">Reviews</h2>
+            <div className="gold-rule mt-5" />
+            <div className="mt-8"><ReviewSummaryCard summary={summary} /></div>
+          </div>
+          <div>
+            <ReviewList reviews={reviews} />
+            <details className={reviews.length ? "mt-10" : ""} open={!reviews.length}>
+              <summary className="btn-outline cursor-pointer list-none">Write a review</summary>
+              <div className="mt-8"><ReviewForm productSlug={p.slug} productName={p.name} /></div>
+            </details>
+          </div>
         </div>
       </section>
 
-      {/* collections */}
-      {categories.length > 0 && (
-        <section className="container-x py-20 lg:py-28">
-          <SectionHeading eyebrow="Collections" title="Shop by collection" intro="From customised maxi dresses to celebration-ready Anarkalis — find your piece, or have it made for you." />
-          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-6">
-            {categories.slice(0, 5).map((c, idx) => (
-              <Link key={c.id} href={`/collections/${c.slug}`}
-                className={`group relative overflow-hidden bg-deep ${idx < 2 ? "md:col-span-3 aspect-[4/3]" : "md:col-span-2 aspect-[3/4]"} ${idx === 4 ? "col-span-2 md:col-span-2 aspect-[16/9] md:aspect-[3/4]" : ""}`}>
-                {c.imageUrl && <Image src={c.imageUrl} alt={c.name} fill sizes="(min-width:768px) 40vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />}
-                <div className="absolute inset-0 bg-gradient-to-t from-rich/80 via-rich/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-ivory sm:p-7">
-                  <h3 className="font-serif text-2xl text-ivory sm:text-3xl">{c.name}</h3>
-                  <span className="mt-2 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold">Explore <ArrowRight size={13} className="transition group-hover:translate-x-1" /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {s.promos.filter((b) => b.enabled && b.title.trim() && b.placement === "after-collections").map((b, i) => <PromoBanner key={i} banner={b} />)}
-
-      {/* featured */}
-      {featured.items.length > 0 && (
-        <section className="bg-ivory py-20 lg:py-28">
+      {related.length > 0 && (
+        <section className="border-t border-line bg-ivory py-16 lg:py-20">
           <div className="container-x">
-            <SectionHeading eyebrow="Loved by our clients" title="Featured pieces" />
-            <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-7">
-              {featured.items.map((p) => <ProductCard key={p.id} product={p} />)}
+            <h2 className="text-center text-4xl">You may also love</h2>
+            <div className="gold-rule mx-auto mt-5" />
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-7">
+              {related.map((r) => <ProductCard key={r.id} product={r} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* brand intro */}
-      <section className="container-x grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28">
-        <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
-          <Image src={s.brandIntro.image} alt="Inside the Stay Tuned Boutique studio" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-          <div className="absolute inset-5 border border-gold/60" />
-        </div>
-        <div>
-          <p className="eyebrow">{s.brandIntro.eyebrow}</p>
-          <h2 className="mt-4 text-4xl leading-[1.1] sm:text-5xl">{s.brandIntro.title}</h2>
-          <div className="gold-rule mt-6" />
-          <p className="mt-6 whitespace-pre-line text-[15px] leading-8 text-ink/80">{s.brandIntro.body}</p>
-          <p className="mt-6 font-script text-4xl text-aqua-teal">Crafted for you</p>
-          <Link href="/about" className="btn-outline mt-8">Our story</Link>
-        </div>
-      </section>
-
-      {/* custom process */}
-      <section className="bg-deep py-20 text-ivory lg:py-28">
-        <div className="container-x">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-gold">Made to measure</p>
-            <h2 className="mt-3 text-4xl text-ivory sm:text-5xl">How custom orders work</h2>
-            <div className="mx-auto mt-5 h-px w-16 bg-gold" />
-          </div>
-          <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Share your idea", "Pick a design from our collection or send us a reference photo."],
-              ["Choose your details", "Pick your size, padding and zip — or share your measurements."],
-              ["We stitch & finish", "Our tailors cut, stitch and hand-finish your outfit."],
-              ["Ready for you", "Your finished piece, delivered for your occasion."],
-            ].map(([t, d], i) => (
-              <li key={t} className="border-t border-gold/40 pt-6">
-                <span className="font-serif text-4xl italic text-gold">0{i + 1}</span>
-                <h3 className="mt-3 text-2xl text-ivory">{t}</h3>
-                <p className="mt-2 text-sm leading-6 text-ivory/70">{d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14 text-center"><Link href="/custom-orders" className="btn-gold">Start a custom order</Link></div>
-        </div>
-      </section>
-
-      {s.promos.filter((b) => b.enabled && b.title.trim() && b.placement === "before-latest").map((b, i) => <PromoBanner key={i} banner={b} />)}
-
-      {/* latest */}
-      {latest.items.length > 0 && (
-        <section className="container-x py-20 lg:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Just in" title="Latest arrivals" align="left" />
-            <Link href="/shop?sort=new" className="link-underline text-[12px] font-medium uppercase tracking-[0.2em] text-deep">View all</Link>
-          </div>
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-7">
-            {latest.items.map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
-        </section>
-      )}
-
-      {/* testimonials */}
-      {s.testimonials.length > 0 && (
-        <section className="bg-mist/60 py-20 lg:py-24">
-          <div className="container-x">
-            <SectionHeading eyebrow="Kind words" title="From our clients" />
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {s.testimonials.slice(0, 3).map((t) => (
-                <figure key={t.name} className="bg-white p-8">
-                  <blockquote className="font-serif text-xl leading-relaxed text-deep">“{t.quote}”</blockquote>
-                  <figcaption className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted">{t.name}{t.location && ` · ${t.location}`}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* CTA */}
-      <section className="border-t border-line bg-ivory">
-        <div className="container-x flex flex-col items-center gap-6 py-16 text-center">
-          <p className="font-script text-4xl text-aqua-teal sm:text-5xl">Have something special in mind?</p>
-          <p className="max-w-lg text-sm leading-6 text-muted">Tell us about your occasion, share a reference and we’ll create it for you.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/custom-orders" className="btn-primary">Enquire now</Link>
-            <Link href="/contact" className="btn-outline">Contact us</Link>
-          </div>
-        </div>
-      </section>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku ?? p.id, url,
+        description: p.shortDescription || p.description || undefined,
+        image: p.images.map((i) => (i.url.startsWith("http") ? i.url : SITE_URL + i.url)),
+        brand: { "@type": "Brand", name: "Stay Tuned Boutique" },
+        ...(p.category ? { category: p.category.name } : {}),
+        ...(summary.count ? {
+          aggregateRating: { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 },
+          review: reviews.slice(0, 5).map((r) => ({
+            "@type": "Review", author: { "@type": "Person", name: r.name }, datePublished: r.createdAt.toISOString().slice(0, 10),
+            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 }, ...(r.title ? { name: r.title } : {}), reviewBody: r.body,
+          })),
+        } : {}),
+        offers: {
+          "@type": "Offer", url, priceCurrency: "INR", price: (p.price / 100).toFixed(2),
+          availability: p.isSoldOut ? "https://schema.org/OutOfStock" : p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+        },
+      }} />
     </>
   );
 }

@@ -39,7 +39,7 @@ export async function Footer() {
         <div>
           <p className={h}>Help</p>
           <ul className="space-y-3">
-            {[["About us", "/about"], ["Contact us", "/contact"], ["Shipping policy", "/policies/shipping"], ["Returns & refunds", "/policies/refund"], ["Exchange policy", "/policies/exchange"], ["Privacy policy", "/policies/privacy"], ["Terms of service", "/policies/terms"]].map(([l, u]) => (
+            {[["About us", "/about"], ["Customer reviews", "/reviews"], ["Contact us", "/contact"], ["Shipping policy", "/policies/shipping"], ["Returns & refunds", "/policies/refund"], ["Exchange policy", "/policies/exchange"], ["Privacy policy", "/policies/privacy"], ["Terms of service", "/policies/terms"]].map(([l, u]) => (
               <li key={u}><Link href={u} className={a}>{l}</Link></li>
             ))}
           </ul>

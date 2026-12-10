@@ -32,7 +32,7 @@ export function HeaderClient({ categories, children }: { categories: Cat[]; chil
       scrolled ? "border-line bg-ivory-light/95 backdrop-blur" : "border-transparent bg-ivory-light")}>
       <div className="container-x flex items-center gap-6 py-2.5 lg:gap-10">
         {children}
-        <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-9" aria-label="Primary">
+        <nav className="hidden flex-1 items-center justify-center gap-7 whitespace-nowrap xl:flex 2xl:gap-9" aria-label="Primary">
           <Link href="/collections/maxi-dresses" className={nav("")}>Maxi Dresses</Link>
           <Link href="/shop" className={nav("")}>Shop</Link>
           <div className="group/menu relative">
@@ -47,15 +47,16 @@ export function HeaderClient({ categories, children }: { categories: Cat[]; chil
           </div>
           <Link href="/custom-orders" className={nav("")}>Custom Orders</Link>
           <Link href="/about" className={nav("")}>About</Link>
+          <Link href="/reviews" className={nav("")}>Reviews</Link>
           <Link href="/contact" className={nav("")}>Contact</Link>
         </nav>
-        <div className="ml-auto flex items-center gap-1 sm:gap-3 lg:ml-0">
+        <div className="ml-auto flex items-center gap-1 sm:gap-3 xl:ml-0">
           <button onClick={() => setSearch((v) => !v)} className="p-2 text-deep" aria-label="Search" aria-expanded={search}><Search size={20} strokeWidth={1.4} /></button>
           <button onClick={() => setDrawerOpen(true)} className="relative p-2 text-deep" aria-label={`Shopping bag, ${count} items`}>
             <ShoppingBag size={21} strokeWidth={1.4} />
             {ready && count > 0 && <span className="absolute right-0 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-semibold text-rich">{count}</span>}
           </button>
-          <button onClick={() => setOpen(true)} className="-mr-2 p-2 text-deep lg:hidden" aria-label="Open menu" aria-expanded={open}><Menu size={22} strokeWidth={1.4} /></button>
+          <button onClick={() => setOpen(true)} className="-mr-2 p-2 text-deep xl:hidden" aria-label="Open menu" aria-expanded={open}><Menu size={22} strokeWidth={1.4} /></button>
         </div>
       </div>
 
@@ -70,7 +71,7 @@ export function HeaderClient({ categories, children }: { categories: Cat[]; chil
       )}
 
       {/* mobile drawer */}
-      <div className={cn("fixed inset-0 z-50 lg:hidden", open ? "visible" : "invisible")} aria-hidden={!open}>
+      <div className={cn("fixed inset-0 z-50 xl:hidden", open ? "visible" : "invisible")} aria-hidden={!open}>
         <div onClick={() => setOpen(false)} className={cn("absolute inset-0 bg-rich/50 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} />
         <div className={cn("absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-ivory-light transition-transform duration-500 ease-[var(--ease-luxe)]", open ? "translate-x-0" : "translate-x-full")}>
           <div className="flex items-center justify-between border-b border-line px-6 py-5">
@@ -86,7 +87,7 @@ export function HeaderClient({ categories, children }: { categories: Cat[]; chil
               <Link key={c.slug} href={`/collections/${c.slug}`} className="block py-2.5 font-serif text-xl text-deep/90">{c.name}</Link>
             ))}
             <div className="mt-8 space-y-3 border-t border-line pt-6">
-              {[["About", "/about"], ["Contact", "/contact"]].map(([l, h]) => (
+              {[["About", "/about"], ["Reviews", "/reviews"], ["Contact", "/contact"]].map(([l, h]) => (
                 <Link key={h} href={h} className="block text-[12px] font-medium uppercase tracking-[0.2em] text-deep">{l}</Link>
               ))}
             </div>

@@ -8,6 +8,9 @@ import { ProductConfigurator } from "@/components/site/ProductConfigurator";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
+import { RatingLine, ReviewList, ReviewSummaryCard } from "@/components/site/Reviews";
+import { ReviewForm } from "@/components/site/ReviewForm";
+import { getApprovedReviews, getReviewSummary } from "@/lib/reviews";
 import { SITE_URL } from "@/lib/site";
 import { formatINR } from "@/lib/utils";
 import { toPublicProduct } from "@/lib/product-public";
@@ -31,7 +34,7 @@ export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const [p, s] = await Promise.all([getProductBySlug(slug), getSettings()]);
   if (!p) notFound();
-  const related = await getRelated(p.id, p.categoryId);
+  const [related, summary, reviews] = await Promise.all([getRelated(p.id, p.categoryId), getReviewSummary(p.id), getApprovedReviews({ productId: p.id, limit: 20 })]);
   const url = `${SITE_URL}/product/${p.slug}`;
   const off = p.compareAtPrice && p.compareAtPrice > p.price ? Math.round((1 - p.price / p.compareAtPrice) * 100) : 0;
   const details = (p.details ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
@@ -50,6 +53,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="min-w-0">
             {p.category && <p className="eyebrow">{p.category.name}</p>}
             <h1 className="mt-3 text-4xl leading-[1.08] sm:text-5xl">{p.name}</h1>
+            {summary.count > 0 && <div className="mt-3"><RatingLine summary={summary} /></div>}
             <p className="mt-4 flex flex-wrap items-baseline gap-3">
               <span className="text-2xl text-deep">{formatINR(p.price)}</span>
               {off > 0 && <><span className="text-sm text-muted line-through">{formatINR(p.compareAtPrice!)}</span><span className="bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rich">{off}% off</span></>}
@@ -87,6 +91,23 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
 
+      <section id="reviews" className="scroll-mt-28 border-t border-line py-16 lg:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-[340px_1fr] lg:gap-16">
+          <div>
+            <h2 className="text-4xl">Reviews</h2>
+            <div className="gold-rule mt-5" />
+            <div className="mt-8"><ReviewSummaryCard summary={summary} /></div>
+          </div>
+          <div>
+            <ReviewList reviews={reviews} />
+            <details className={reviews.length ? "mt-10" : ""} open={!reviews.length}>
+              <summary className="btn-outline cursor-pointer list-none">Write a review</summary>
+              <div className="mt-8"><ReviewForm productSlug={p.slug} productName={p.name} /></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
       {related.length > 0 && (
         <section className="border-t border-line bg-ivory py-16 lg:py-20">
           <div className="container-x">
@@ -105,6 +126,13 @@ export default async function ProductPage({ params }: Props) {
         image: p.images.map((i) => (i.url.startsWith("http") ? i.url : SITE_URL + i.url)),
         brand: { "@type": "Brand", name: "Stay Tuned Boutique" },
         ...(p.category ? { category: p.category.name } : {}),
+        ...(summary.count ? {
+          aggregateRating: { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 },
+          review: reviews.slice(0, 5).map((r) => ({
+            "@type": "Review", author: { "@type": "Person", name: r.name }, datePublished: r.createdAt.toISOString().slice(0, 10),
+            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 }, ...(r.title ? { name: r.title } : {}), reviewBody: r.body,
+          })),
+        } : {}),
         offers: {
           "@type": "Offer", url, priceCurrency: "INR", price: (p.price / 100).toFixed(2),
           availability: p.isSoldOut ? "https://schema.org/OutOfStock" : p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",

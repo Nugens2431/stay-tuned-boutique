@@ -193,6 +193,29 @@ export const enquiries = pgTable("enquiries", {
   ...timestamps,
 }, (t) => [index("enquiries_status_idx").on(t.status), index("enquiries_created_idx").on(t.createdAt)]);
 
+/* ----------------------------------------------------------------- reviews */
+export const REVIEW_STATUSES = ["pending", "approved", "hidden"] as const;
+export const REVIEW_SOURCES = ["website", "whatsapp", "instagram", "google", "in_store"] as const;
+
+/** Customer reviews. Website submissions start as pending and appear only after the boutique approves them. */
+export const reviews = pgTable("reviews", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  productId: uuid("product_id").references(() => products.id, { onDelete: "set null" }),
+  name: text("name").notNull(),
+  city: text("city"),
+  phone: text("phone"),
+  rating: integer("rating").notNull(),
+  title: text("title"),
+  body: text("body").notNull(),
+  source: text("source", { enum: REVIEW_SOURCES }).notNull().default("website"),
+  /** True when the phone number matches a paid order. */
+  verified: boolean("verified").notNull().default(false),
+  featured: boolean("featured").notNull().default(false),
+  status: text("status", { enum: REVIEW_STATUSES }).notNull().default("pending"),
+  reply: text("reply"),
+  ...timestamps,
+}, (t) => [index("reviews_status_idx").on(t.status), index("reviews_product_idx").on(t.productId)]);
+
 /* ----------------------------------------------------------------- content */
 export const siteSettings = pgTable("site_settings", {
   key: text("key").primaryKey(),
@@ -218,6 +241,10 @@ export const orderItemsRelations = relations(orderItems, ({ one }) => ({
   order: one(orders, { fields: [orderItems.orderId], references: [orders.id] }),
   product: one(products, { fields: [orderItems.productId], references: [products.id] }),
 }));
+export const reviewsRelations = relations(reviews, ({ one }) => ({
+  product: one(products, { fields: [reviews.productId], references: [products.id] }),
+}));
+
 export const enquiriesRelations = relations(enquiries, ({ one }) => ({
   customer: one(customers, { fields: [enquiries.customerId], references: [customers.id] }),
   product: one(products, { fields: [enquiries.productId], references: [products.id] }),
@@ -230,3 +257,4 @@ export type Order = typeof orders.$inferSelect;
 export type OrderItem = typeof orderItems.$inferSelect;
 export type Customer = typeof customers.$inferSelect;
 export type Enquiry = typeof enquiries.$inferSelect;
+export type Review = typeof reviews.$inferSelect;

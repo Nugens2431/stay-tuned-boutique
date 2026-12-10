@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, ShoppingBag, Package, FolderTree, Users, MessageSquare, PenSquare, Settings, Menu, X, ExternalLink, LogOut } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, Package, FolderTree, Users, MessageSquare, Star, PenSquare, Settings, Menu, X, ExternalLink, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logout } from "@/app/admin/login/actions";
 
@@ -14,11 +14,12 @@ const NAV = [
   { href: "/admin/categories", label: "Categories", icon: FolderTree },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/enquiries", label: "Enquiries", icon: MessageSquare, badge: "enquiries" },
+  { href: "/admin/reviews", label: "Reviews", icon: Star, badge: "reviews" },
   { href: "/admin/content", label: "Website content", icon: PenSquare },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
-export function AdminNav({ user, counts }: { user: { name: string; email: string; role: string }; counts: { orders: number; enquiries: number } }) {
+export function AdminNav({ user, counts }: { user: { name: string; email: string; role: string }; counts: { orders: number; enquiries: number; reviews: number } }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);

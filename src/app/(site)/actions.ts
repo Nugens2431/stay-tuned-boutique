@@ -114,3 +114,47 @@ async function sendEnquiryEmails(e: z.infer<typeof base> & {
   }
   await Promise.allSettled(jobs);
 }
+
+/* --------------------------------------------------------------- reviews */
+const reviewSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(60),
+  city: z.string().trim().max(60).optional(),
+  phone: z.string().trim().max(16).optional(),
+  rating: z.coerce.number().int().min(1, "Please choose a star rating").max(5),
+  title: z.string().trim().max(100).optional(),
+  body: z.string().trim().min(15, "Please write a few more words (15+ characters)").max(2000),
+  productSlug: z.string().max(120).optional(),
+});
+
+export async function submitReview(_: FormState, fd: FormData): Promise<FormState> {
+  if (fd.get("website")) return { ok: true, message: "Thank you!" }; // honeypot
+  if (!(await rateLimit("review", 3, 30 * 60_000))) return { ok: false, message: "Too many reviews from this device. Please try again later." };
+
+  const raw = Object.fromEntries([...fd.entries()].filter(([, v]) => typeof v === "string" && v !== "")) as Record<string, string>;
+  const parsed = reviewSchema.safeParse({ rating: 0, ...raw });
+  if (!parsed.success) {
+    const errors = Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message]));
+    return { ok: false, message: "Please check the highlighted fields.", errors };
+  }
+  const d = parsed.data;
+  const phone = d.phone ? normalizePhone(d.phone) : null;
+  if (d.phone && !phone) return { ok: false, message: "Please check the highlighted fields.", errors: { phone: "Enter a valid 10-digit mobile number" } };
+
+  const product = d.productSlug ? await db.query.products.findFirst({ where: eq(schema.products.slug, d.productSlug), columns: { id: true, name: true } }) : null;
+  const { hasPaidOrder } = await import("@/lib/reviews");
+  const verified = phone ? await hasPaidOrder(phone) : false;
+
+  const [rev] = await db.insert(schema.reviews).values({
+    productId: product?.id ?? null, name: d.name, city: d.city || null, phone, rating: d.rating,
+    title: d.title || null, body: d.body, source: "website", verified, status: "pending",
+  }).returning({ id: schema.reviews.id });
+
+  const owners = await notifyRecipients();
+  if (owners.length) {
+    await sendEmail(owners, `New ${d.rating}★ review — ${d.name}${product ? ` · ${product.name}` : ""}`, emailShell("New review waiting for approval",
+      `${detailsTable([["Rating", "★".repeat(d.rating) + "☆".repeat(5 - d.rating)], ["Name", d.name], ["City", d.city], ["Phone", phone], ["Verified buyer", verified ? "Yes — matches a paid order" : "No"], ["Product", product?.name], ["Title", d.title]])}
+       <p style="white-space:pre-line">${esc(d.body)}</p>${button(`${SITE_URL}/admin/reviews?status=pending`, "Approve in admin")}`));
+  }
+  void rev;
+  return { ok: true, message: "Thank you for your review! It will appear on the site once our team has checked it." };
+}

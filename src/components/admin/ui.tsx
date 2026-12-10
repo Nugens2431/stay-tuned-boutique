@@ -30,6 +30,7 @@ const TONES: Record<string, string> = {
   converted: "bg-emerald-50 text-emerald-800 ring-emerald-200",
   cancelled: "bg-stone-100 text-stone-600 ring-stone-200", closed: "bg-stone-100 text-stone-600 ring-stone-200", archived: "bg-stone-100 text-stone-600 ring-stone-200", draft: "bg-stone-100 text-stone-600 ring-stone-200",
   failed: "bg-red-50 text-red-700 ring-red-200", refunded: "bg-red-50 text-red-700 ring-red-200",
+  approved: "bg-emerald-50 text-emerald-800 ring-emerald-200", hidden: "bg-stone-100 text-stone-600 ring-stone-200",
 };
 
 export function Badge({ value }: { value: string }) {

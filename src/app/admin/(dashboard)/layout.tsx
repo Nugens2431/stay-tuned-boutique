@@ -9,13 +9,14 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const [[o], [e]] = await Promise.all([
+  const [[o], [e], [rv]] = await Promise.all([
     db.select({ n: sql<number>`count(*)::int` }).from(schema.orders).where(eq(schema.orders.status, "confirmed")),
     db.select({ n: sql<number>`count(*)::int` }).from(schema.enquiries).where(eq(schema.enquiries.status, "new")),
+    db.select({ n: sql<number>`count(*)::int` }).from(schema.reviews).where(eq(schema.reviews.status, "pending")),
   ]);
   return (
     <div className="min-h-screen bg-[#F7F5F0] font-sans">
-      <AdminNav user={admin} counts={{ orders: o.n, enquiries: e.n }} />
+      <AdminNav user={admin} counts={{ orders: o.n, enquiries: e.n, reviews: rv.n }} />
       <div className="lg:pl-64"><main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">{children}</main></div>
     </div>
   );
