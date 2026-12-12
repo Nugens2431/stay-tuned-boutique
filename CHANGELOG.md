@@ -111,3 +111,8 @@
   with price, product:price meta, Merchant-listing schema (shipping 3–5 days India, no-returns policy, seller, colour,
   material, sizes, priceValidUntil), image sitemap.
 - Suit Sets / Anarkalis collection covers updated to the new photos.
+
+## v1.7.1 — deploy fix
+- Build failed on Railway: live DB had no `reviews` table (v1.6 migration never ran). `prebuild` now runs
+  `scripts/migrate.mjs --if-configured`, so every deploy applies pending migrations before building.
+- Review queries return empty instead of crashing if the table is ever missing.
