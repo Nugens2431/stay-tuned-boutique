@@ -26,7 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.seoTitle || p.name,
     description,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { type: "website", url: `/product/${p.slug}`, title: p.name, description, images: p.images.slice(0, 1).map((i) => ({ url: i.url, alt: i.alt ?? p.name })) },
+    openGraph: { type: "website", url: `/product/${p.slug}`, title: `${p.name} — ₹${(p.price / 100).toLocaleString("en-IN")}`, description,
+      images: p.images.slice(0, 3).map((i) => ({ url: i.url, alt: i.alt ?? p.name })) },
+    twitter: { card: "summary_large_image", title: p.name, description, images: p.images.slice(0, 1).map((i) => i.url) },
+    other: {
+      "product:price:amount": (p.price / 100).toFixed(2), "product:price:currency": "INR",
+      "product:availability": p.isSoldOut ? "out of stock" : "in stock", "product:brand": "Stay Tuned Boutique",
+    },
   };
 }
 
@@ -125,6 +131,10 @@ export default async function ProductPage({ params }: Props) {
         description: p.shortDescription || p.description || undefined,
         image: p.images.map((i) => (i.url.startsWith("http") ? i.url : SITE_URL + i.url)),
         brand: { "@type": "Brand", name: "Stay Tuned Boutique" },
+        ...(p.colors.length ? { color: p.colors.join(", ") } : {}),
+        ...(p.fabric ? { material: p.fabric } : {}),
+        ...(p.sizes.length ? { size: p.sizes } : {}),
+        audience: { "@type": "PeopleAudience", suggestedGender: "female" },
         ...(p.category ? { category: p.category.name } : {}),
         ...(summary.count ? {
           aggregateRating: { "@type": "AggregateRating", ratingValue: summary.average, reviewCount: summary.count, bestRating: 5, worstRating: 1 },
@@ -137,6 +147,22 @@ export default async function ProductPage({ params }: Props) {
           "@type": "Offer", url, priceCurrency: "INR", price: (p.price / 100).toFixed(2),
           availability: p.isSoldOut ? "https://schema.org/OutOfStock" : p.madeToOrder ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
+          priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+          seller: { "@id": `${SITE_URL}/#store` },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: { "@type": "MonetaryAmount", value: (s.shipping.flatRate / 100).toFixed(2), currency: "INR" },
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 2, unitCode: "DAY" },
+              transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 5, unitCode: "DAY" },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy", applicableCountry: "IN",
+            returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+          },
         },
       }} />
     </>

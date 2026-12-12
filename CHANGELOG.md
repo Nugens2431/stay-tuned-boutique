@@ -102,3 +102,12 @@
 - Admin → Reviews: Publish / Hide / Delete, feature on homepage, public replies, and “Add a review you received”
   for genuine WhatsApp / Instagram / Google / in-store reviews (requires confirming the customer’s permission).
 - Header: Reviews link; desktop menu now switches to the mobile menu below 1280px so links never wrap.
+
+## v1.7 — December collection + product SEO (Dec 2026)
+- 21 new products (`npm run db:collection`, insert-only): 16 suit sets + 5 Anarkalis, prices & size ranges from the
+  client's WhatsApp list, 1–3 optimised photos each, sizes XS up to 3XL/5XL as given, custom add-ons + customisation box.
+  Fabric only stated where the client confirmed it (kota).
+- Product SEO: per-product meta title/description (price + sizes first), descriptive image alt text, OG/Twitter cards
+  with price, product:price meta, Merchant-listing schema (shipping 3–5 days India, no-returns policy, seller, colour,
+  material, sizes, priceValidUntil), image sitemap.
+- Suit Sets / Anarkalis collection covers updated to the new photos.

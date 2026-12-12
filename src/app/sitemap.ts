@@ -11,12 +11,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const [cats, prods] = await Promise.all([
       db.select({ slug: schema.categories.slug, updatedAt: schema.categories.updatedAt }).from(schema.categories).where(eq(schema.categories.isActive, true)),
-      db.select({ slug: schema.products.slug, updatedAt: schema.products.updatedAt }).from(schema.products).where(eq(schema.products.status, "active")),
+      db.query.products.findMany({
+        where: eq(schema.products.status, "active"), columns: { slug: true, updatedAt: true },
+        with: { images: { columns: { url: true }, orderBy: (i, { asc }) => [asc(i.sortOrder)] } },
+      }),
     ]);
     return [
       ...statics,
       ...cats.map((c) => ({ url: `${SITE_URL}/collections/${c.slug}`, lastModified: c.updatedAt, priority: 0.8 })),
-      ...prods.map((p) => ({ url: `${SITE_URL}/product/${p.slug}`, lastModified: p.updatedAt, priority: 0.9 })),
+      ...prods.map((p) => ({
+        url: `${SITE_URL}/product/${p.slug}`, lastModified: p.updatedAt, priority: 0.9,
+        images: p.images.map((i) => (i.url.startsWith("http") ? i.url : SITE_URL + i.url)),
+      })),
     ];
   } catch {
     return statics;
