@@ -10,7 +10,7 @@ export async function Footer() {
   const [cats, s] = await Promise.all([getCategories().catch(() => []), getSettings()]);
   const c = s.contact;
   const socials = ([["Instagram", s.social.instagram, InstagramIcon], ["Facebook", s.social.facebook, FacebookIcon], ["YouTube", s.social.youtube, YoutubeIcon]] as const).filter(([, u]) => u);
-  const mapsUrl = c.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Stay Tuned Boutique, ${c.address.replace(/\n/g, " ")}`)}` : "";
+  const mapsUrl = s.social.googleBusiness || (c.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Stay Tuned Boutique, ${c.address.replace(/\n/g, " ")}`)}` : "");
   const h = "mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-gold";
   const a = "text-sm text-ivory/75 transition hover:text-ivory";
   const icon = "grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/40 text-gold";
@@ -52,6 +52,7 @@ export async function Footer() {
               <li className="pb-1">
                 <span className="block whitespace-pre-line leading-6">{c.address}</span>
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] uppercase tracking-[0.18em] text-gold hover:text-ivory">Get directions</a>
+                {s.social.googleReview && <a href={s.social.googleReview} target="_blank" rel="noopener noreferrer" className="ml-4 mt-1 inline-block text-[11px] uppercase tracking-[0.18em] text-gold hover:text-ivory">Review us on Google</a>}
               </li>
             )}
             {c.phone && <li><a href={`tel:${c.phone.replace(/\s/g, "")}`} className={`${row} ${a}`}><span className={icon}><Phone size={14} /></span>{c.phone}</a></li>}

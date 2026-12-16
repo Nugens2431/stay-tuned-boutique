@@ -22,13 +22,16 @@ export type SiteSettings = {
   about: { eyebrow: string; title: string; intro: string; image: string; milestones: { year: string; title: string; body: string }[]; pillars: { title: string; body: string }[]; pricing: string };
   promos: PromoBanner[];
   contact: { phone: string; whatsapp: string; email: string; address: string; hours: string; mapEmbedUrl: string };
-  social: { instagram: string; facebook: string; youtube: string };
+  /** googleBusiness = the Google Maps profile link; googleReview = its "write a review" link (g.page/r/…/review). */
+  social: { instagram: string; facebook: string; youtube: string; googleBusiness: string; googleReview: string };
   shipping: { flatRate: number; freeAbove: number; note: string };
   policies: Record<PolicyKey, string>;
   testimonials: { name: string; location: string; quote: string }[];
   sizeChart: SizeChartTable;
   seo: {
     title: string; description: string; keywords: string; foundingDate: string;
+    /** Search Console / Bing Webmaster verification codes (content="…" value only). */
+    googleVerification: string; bingVerification: string;
     /** Structured address for Google (local business listing). */
     address: { street: string; city: string; region: string; postalCode: string };
   };
@@ -63,12 +66,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { enabled: false, placement: "before-latest", theme: "light", eyebrow: "Limited offer", title: "", subtitle: "", ctaLabel: "Shop now", ctaHref: "/shop", image: "/products/maroon-silk-anarkali-set-1.jpg" },
   ],
   contact: { ...CLIENT_CONTACT, email: "", hours: "", mapEmbedUrl: "" },
-  social: { instagram: "", facebook: "", youtube: "" },
+  social: { instagram: "", facebook: "", youtube: "", googleBusiness: "", googleReview: "" },
   shipping: { flatRate: 0, freeAbove: 0, note: CLIENT_SHIPPING_NOTE },
   policies: CLIENT_POLICIES,
   testimonials: [],
   sizeChart: { columns: ["Size", "Bust", "Waist", "Hip"], rows: [], note: "All measurements are in inches." },
-  seo: CLIENT_SEO,
+  seo: { ...CLIENT_SEO, googleVerification: "", bingVerification: "" },
 };
 
 function merge<T>(base: T, over: unknown): T {

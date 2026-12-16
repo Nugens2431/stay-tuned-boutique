@@ -163,7 +163,8 @@ const clip = (t: string, n: number) => (t.length <= n ? t : t.slice(0, t.lastInd
 function seo(it: Item) {
   const kind = it.cat === "anarkalis" ? "Anarkali" : "Suit Set";
   // the site adds " | Stay Tuned Boutique" to every title
-  const title = it.name.toLowerCase().includes(kind.toLowerCase().split(" ")[0]) ? it.name : `${it.name} — ${kind}`;
+  const withKind = `${it.name} — ${kind}`;
+  const title = it.name.toLowerCase().includes(kind.toLowerCase().split(" ")[0]) || withKind.length > 48 ? it.name : withKind;
   return {
     title: clip(title, 48),
     description: clip(`₹${it.price.toLocaleString("en-IN")} · Sizes ${range(it.sizes)} · Custom add-ons. ${it.short}`, 158),

@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ReviewList, ReviewSummaryCard } from "@/components/site/Reviews";
 import { ReviewForm } from "@/components/site/ReviewForm";
 import { getApprovedReviews, getReviewSummary } from "@/lib/reviews";
+import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ReviewsPage() {
-  const [summary, reviews] = await Promise.all([getReviewSummary(), getApprovedReviews({ limit: 100 })]);
+  const [summary, reviews, s] = await Promise.all([getReviewSummary(), getApprovedReviews({ limit: 100 }), getSettings()]);
   return (
     <div className="container-x py-10 lg:py-14">
       <Breadcrumbs items={[{ name: "Reviews" }]} />
@@ -27,6 +28,13 @@ export default async function ReviewsPage() {
         <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
           <ReviewSummaryCard summary={summary} />
           <a href="#write" className="btn-outline w-full">Write a review</a>
+          {s.social.googleReview && (
+            <div className="border border-line bg-white p-5 text-center">
+              <p className="text-sm text-muted">Shopped with us? A Google review helps other women in Madurai find us.</p>
+              <a href={s.social.googleReview} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full">Review us on Google</a>
+              {s.social.googleBusiness && <a href={s.social.googleBusiness} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[11px] uppercase tracking-[0.18em] text-aqua-teal hover:text-deep">See our Google reviews</a>}
+            </div>
+          )}
         </aside>
 
         <div>

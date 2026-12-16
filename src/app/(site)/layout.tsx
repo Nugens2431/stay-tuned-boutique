@@ -12,6 +12,10 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getSettings();
   return {
+    verification: {
+      ...(seo.googleVerification ? { google: seo.googleVerification } : {}),
+      ...(seo.bingVerification ? { other: { "msvalidate.01": seo.bingVerification } } : {}),
+    },
     keywords: seo.keywords ? seo.keywords.split(",").map((k) => k.trim()).filter(Boolean) : undefined,
     other: {
       ...(seo.address.region ? { "geo.region": "IN-TN", "geo.placename": seo.address.city } : {}),
@@ -43,7 +47,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             address: { "@type": "PostalAddress", streetAddress: ad.street, addressLocality: ad.city, addressRegion: ad.region, postalCode: ad.postalCode, addressCountry: "IN" },
           } : s.contact.address ? { address: s.contact.address } : {}),
           areaServed: "IN", currenciesAccepted: "INR", paymentAccepted: "UPI, Credit Card, Debit Card, Net Banking",
-          sameAs: [s.social.instagram, s.social.facebook, s.social.youtube].filter(Boolean),
+          ...(s.social.googleBusiness ? { hasMap: s.social.googleBusiness } : {}),
+          sameAs: [s.social.instagram, s.social.facebook, s.social.youtube, s.social.googleBusiness].filter(Boolean),
         }} />
       </SiteConfigProvider>
     </CartProvider>

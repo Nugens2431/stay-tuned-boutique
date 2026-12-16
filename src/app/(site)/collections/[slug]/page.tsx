@@ -9,9 +9,14 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ sort?:
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCategoryBySlug((await params).slug);
   if (!c) return {};
+  const { total } = await getProducts({ categoryId: c.id, limit: 1 });
+  const base = (c.seoDescription || c.description || "").trim();
+  const description = base.length >= 70 ? base
+    : `${base ? base.replace(/\.?$/, ". ") : ""}Shop ${c.name.toLowerCase()} at Stay Tuned Boutique, Madurai — handcrafted and customised to your size, XXXS to 5XL.`.slice(0, 160);
   return {
     title: c.seoTitle || `${c.name} for Women`,
-    description: c.seoDescription || c.description || `Shop ${c.name.toLowerCase()} at Stay Tuned Boutique — ready to wear or custom-stitched.`,
+    description,
+    ...(total ? {} : { robots: { index: false, follow: true } }), // no thin, empty pages in Google
     alternates: { canonical: `/collections/${c.slug}` },
     openGraph: c.imageUrl ? { images: [c.imageUrl] } : undefined,
   };

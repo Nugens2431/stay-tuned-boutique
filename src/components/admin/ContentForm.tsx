@@ -104,6 +104,13 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
               {(["instagram", "facebook", "youtube"] as const).map((k) => <F key={k} label={k === "youtube" ? "YouTube" : `New ${k === "instagram" ? "Instagram" : "Facebook"} business page`}><input value={s.social[k]} onChange={(e) => up("social", { [k]: e.target.value })} placeholder="https://" className={inputCls} /></F>)}
             </div>
           </Card>
+          <Card title="Google Business Profile (Maps)">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <F label="Google Maps profile link"><input value={s.social.googleBusiness} onChange={(e) => up("social", { googleBusiness: e.target.value })} placeholder="https://maps.app.goo.gl/…" className={inputCls} /></F>
+              <F label="“Ask for reviews” link"><input value={s.social.googleReview} onChange={(e) => up("social", { googleReview: e.target.value })} placeholder="https://g.page/r/…/review" className={inputCls} /></F>
+            </div>
+            <p className="mt-3 text-xs text-muted">Google Business Profile → Ask for reviews → copy link. Adds “Review us on Google” to the Reviews page and footer, and links your Maps listing to this website for Google.</p>
+          </Card>
         </div>
       )}
 
@@ -224,6 +231,10 @@ export function ContentForm({ initial }: { initial: SiteSettings }) {
             <F label={`Title (${s.seo.title.length}/65)`}><input maxLength={70} value={s.seo.title} onChange={(e) => up("seo", { title: e.target.value })} className={inputCls} /></F>
             <F label={`Description (${s.seo.description.length}/160)`}><textarea rows={3} maxLength={170} value={s.seo.description} onChange={(e) => up("seo", { description: e.target.value })} className={inputCls} /></F>
             <div className="rounded-md bg-ivory/50 p-4"><p className="text-lg text-[#1a0dab]">{s.seo.title}</p><p className="mt-1 text-sm text-muted">{s.seo.description}</p></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <F label="Google Search Console code"><input value={s.seo.googleVerification} onChange={(e) => up("seo", { googleVerification: e.target.value.replace(/.*content="([^"]+)".*/, "$1").trim() })} placeholder="Paste the HTML tag or just the code" className={inputCls} /></F>
+              <F label="Bing Webmaster code"><input value={s.seo.bingVerification} onChange={(e) => up("seo", { bingVerification: e.target.value.replace(/.*content="([^"]+)".*/, "$1").trim() })} placeholder="Paste the HTML tag or just the code" className={inputCls} /></F>
+            </div>
             <F label="Search keywords (comma separated)"><textarea rows={3} value={s.seo.keywords} onChange={(e) => up("seo", { keywords: e.target.value })} className={inputCls} /></F>
           </div>
         </Card>
