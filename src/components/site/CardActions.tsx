@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
+import { ShoppingBag, X } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { useSiteConfig } from "./SiteConfig";
 import { ProductConfigurator, type ConfiguratorProduct } from "./ProductConfigurator";
@@ -39,8 +39,11 @@ export function CardActions({ product, sizeChart }: { product: ConfiguratorProdu
   const btn = "min-h-10 px-2 py-2.5 text-[10px] font-medium uppercase tracking-[0.14em] transition sm:text-[11px]";
   return (
     <>
-      <div className="mt-3 grid grid-cols-2 gap-1.5">
-        <button type="button" onClick={() => go(false)} className={`${btn} border border-deep text-deep hover:bg-deep hover:text-ivory`}>Add to bag</button>
+      {/* Phones: bag icon + full-width Buy now (two text buttons wrap in a 2-column grid). */}
+      <div className="mt-3 grid grid-cols-[2.75rem_1fr] gap-1.5 sm:grid-cols-2">
+        <button type="button" onClick={() => go(false)} aria-label={`Add ${product.name} to bag`} className={`${btn} grid place-items-center border border-deep text-deep hover:bg-deep hover:text-ivory`}>
+          <ShoppingBag size={16} className="sm:hidden" /><span className="hidden sm:inline">Add to bag</span>
+        </button>
         <button type="button" onClick={() => go(true)} className={`${btn} bg-deep text-ivory hover:bg-aqua-teal`}>Buy now</button>
       </div>
 

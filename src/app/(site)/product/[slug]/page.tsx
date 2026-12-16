@@ -18,12 +18,28 @@ import { toPublicProduct } from "@/lib/product-public";
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
 
+const BRAND = " | Stay Tuned Boutique";
+/** Keeps the full Google title within ~65 chars: drops truncated imports ("…"), then shortens the brand suffix. */
+function productTitle(seoTitle: string | null, name: string): Metadata["title"] {
+  const t = seoTitle && !seoTitle.endsWith("…") ? seoTitle : name;
+  if ((t + BRAND).length <= 65) return t;
+  return { absolute: (t + " | Stay Tuned").length <= 65 ? t + " | Stay Tuned" : t };
+}
+/** Admin's SEO description if set; otherwise price + sizes + summary, cut at a word boundary (≤158 chars). */
+function productDescription(p: { seoDescription: string | null; shortDescription: string | null; description: string | null; price: number; sizes: string[] | null }) {
+  if (p.seoDescription && p.seoDescription.length >= 70) return p.seoDescription;
+  const sz = p.sizes?.length ? ` · Sizes ${p.sizes.length > 1 ? `${p.sizes[0]} to ${p.sizes[p.sizes.length - 1]}` : p.sizes[0]}` : "";
+  const body = (p.seoDescription || p.shortDescription || p.description || "").replace(/\s+/g, " ").trim();
+  const t = `₹${(p.price / 100).toLocaleString("en-IN")}${sz} · Customised to your size. ${body}`.trim();
+  return t.length <= 158 ? t : t.slice(0, t.lastIndexOf(" ", 156)).replace(/[,·—\s]+$/, "") + "…";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProductBySlug((await params).slug);
   if (!p) return { title: "Product not found", robots: { index: false } };
-  const description = p.seoDescription || p.shortDescription || p.description?.slice(0, 155) || undefined;
+  const description = productDescription(p);
   return {
-    title: p.seoTitle || p.name,
+    title: productTitle(p.seoTitle, p.name),
     description,
     alternates: { canonical: `/product/${p.slug}` },
     openGraph: { type: "website", url: `/product/${p.slug}`, title: `${p.name} — ₹${(p.price / 100).toLocaleString("en-IN")}`, description,
@@ -106,7 +122,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
           <div>
             <ReviewList reviews={reviews} />
-            <details className={reviews.length ? "mt-10" : ""} open={!reviews.length}>
+            <details className={reviews.length ? "mt-10" : ""}>
               <summary className="btn-outline cursor-pointer list-none">Write a review</summary>
               <div className="mt-8"><ReviewForm productSlug={p.slug} productName={p.name} /></div>
             </details>

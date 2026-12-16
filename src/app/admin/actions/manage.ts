@@ -96,10 +96,21 @@ export async function saveContent(_: R, fd: FormData): Promise<R> {
     if (!value?.hero?.slides || !value.contact || !value.shipping) return { error: "Invalid content" };
     value.shipping.flatRate = Math.max(0, Number(value.shipping.flatRate) || 0);
     value.shipping.freeAbove = Math.max(0, Number(value.shipping.freeAbove) || 0);
+    // Links render as <a href>: only https URLs. Verification codes: token characters only.
+    const https = (u: unknown) => (typeof u === "string" && /^https:\/\/\S+$/.test(u.trim()) ? u.trim() : "");
+    const code = (c: unknown) => (typeof c === "string" ? c.replace(/[^A-Za-z0-9_-]/g, "") : "");
+    if (value.social) for (const k of Object.keys(value.social) as (keyof SiteSettings["social"])[]) value.social[k] = https(value.social[k]);
+    if (value.seo) { value.seo.googleVerification = code(value.seo.googleVerification); value.seo.bingVerification = code(value.seo.bingVerification); }
     await saveSettings(value);
   } catch { return { error: "Could not save content" }; }
   revalidatePath("/", "layout");
   return { error: "", ok: "Website content updated" };
+}
+
+/** Clears cached pages (e.g. after products are imported by script, which doesn't refresh the site by itself). */
+export async function refreshSite() {
+  await requireAdmin();
+  revalidatePath("/", "layout");
 }
 
 /* ---------------------------------------------------------------- admin users */

@@ -116,3 +116,23 @@
 - Build failed on Railway: live DB had no `reviews` table (v1.6 migration never ran). `prebuild` now runs
   `scripts/migrate.mjs --if-configured`, so every deploy applies pending migrations before building.
 - Review queries return empty instead of crashing if the table is ever missing.
+
+## v1.8 — Google & SEO
+- Admin → Website content: Search Console + Bing verification codes (SEO tab); Google Maps profile link and
+  "ask for reviews" link (Contact & social tab). Saved links must be https; codes are sanitised.
+- "Review us on Google" on the Reviews page and footer; "Get directions" opens the Maps profile; Maps profile added
+  to store schema (sameAs + hasMap) so Google ties the website to the Maps listing.
+- Every product gets a full search description (price · sizes · summary) when none is set; long titles shortened
+  to fit Google; truncated imported titles ignored.
+- Short collection descriptions padded; empty collections are noindex and left out of the sitemap.
+- Homepage share image (Open Graph) added.
+
+## v1.9 — checkout diagnostics, mobile, folded customisation
+- Product page: customisation box + add-ons fold under "Customise this piece" (shows +₹ of chosen add-ons);
+  opens automatically if a required option is missing. Same in the card quick view.
+- Mobile: card actions are bag icon + full-width "Buy now" (no wrapped text); smaller WhatsApp button;
+  product review form collapsed by default.
+- Checkout errors now carry a reference (RZP-401 = wrong Razorpay keys, RZP-400 = Razorpay rejected the order,
+  RZP-NET = Razorpay unreachable, DB-xxxx = database). Full detail in Railway logs under [checkout].
+- Admin → Settings → System check: live Razorpay key test (live/test mode + Razorpay's exact message), database
+  migration count, and "Refresh website" to clear cached pages (fixes "Product not found" after script imports).

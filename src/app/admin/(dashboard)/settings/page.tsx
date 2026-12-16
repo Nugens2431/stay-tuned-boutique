@@ -3,7 +3,9 @@ import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { Card, PageHeader, Badge, inputCls, btnSecondary } from "@/components/admin/ui";
 import { ActionForm } from "@/components/admin/ActionForm";
-import { changePassword, addStaff, toggleStaff } from "@/app/admin/actions/manage";
+import { changePassword, addStaff, toggleStaff, refreshSite } from "@/app/admin/actions/manage";
+import { razorpayHealth } from "@/lib/razorpay";
+import { sql } from "drizzle-orm";
 import { formatDateTime } from "@/lib/utils";
 
 export const metadata = { title: "Settings" };
@@ -17,6 +19,11 @@ export default async function SettingsPage() {
     ["Email notifications (Resend)", !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM)],
   ] as const;
 
+  const [pay, migrations] = await Promise.all([
+    razorpayHealth(),
+    db.execute(sql`select count(*)::int as n from drizzle.__drizzle_migrations`).then((r) => Number((r.rows[0] as { n: number }).n)).catch(() => -1),
+  ]);
+
   return (
     <>
       <PageHeader title="Settings" description={`Signed in as ${admin.email}`} />
@@ -29,6 +36,20 @@ export default async function SettingsPage() {
               <label className="block"><span className="label">Confirm new password</span><input name="confirm" type="password" required autoComplete="new-password" className={inputCls} /></label>
             </div>
           </ActionForm>
+        </Card>
+        <Card title="System check">
+          <ul className="divide-y divide-line text-sm">
+            <li className="flex items-start justify-between gap-4 py-3">
+              <span>Razorpay ({pay.mode} keys)<span className="block text-xs text-muted">{pay.detail}</span></span><Badge value={pay.ok ? "approved" : "failed"} />
+            </li>
+            <li className="flex items-center justify-between gap-4 py-3">
+              <span>Database updates applied<span className="block text-xs text-muted">{migrations < 0 ? "Could not read migration history" : `${migrations} migrations`}</span></span><Badge value={migrations > 0 ? "approved" : "failed"} />
+            </li>
+          </ul>
+          <form action={refreshSite} className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+            <p className="text-xs text-muted">Product or page showing old content, or “not found”, after an import? Refresh the website.</p>
+            <button className={btnSecondary}>Refresh website</button>
+          </form>
         </Card>
         <Card title="Integrations">
           <ul className="divide-y divide-line">

@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Minus, Plus, Ruler } from "lucide-react";
+import { ChevronDown, Minus, Plus, Ruler, SlidersHorizontal } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { MeasurementFields } from "./MeasurementFields";
 import { SizeChart } from "./SizeChart";
@@ -32,6 +32,8 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
   const [qty, setQty] = useState(1);
   const [error, setError] = useState("");
   const [missing, setMissing] = useState<string>();
+  /** Customisation (note + add-ons) stays folded until the customer opens it. */
+  const [customOpen, setCustomOpen] = useState(false);
 
   const sizes = [...product.sizes, ...(product.allowCustomMeasurements ? [CUSTOM_SIZE] : [])];
   const isCustom = size === CUSTOM_SIZE;
@@ -42,6 +44,7 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
     if (isCustom && !measurements.bust?.trim()) return "Please enter at least your bust measurement.";
     const m = firstMissing(product.customOptions, options);
     setMissing(m?.name);
+    if (m) setCustomOpen(true); // a required option lives inside the fold — open it so the customer sees it
     if (m) return `Please ${isFreeText(m) ? "enter" : m.type === "select" ? "select" : isMulti(m) ? "tick" : "choose"} ${m.name.toLowerCase()}.`;
     return "";
   }
@@ -73,6 +76,9 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
     lines.push("", `Product link: ${productUrl}`, "", "I would like to know more about this product.");
     return lines.join("\n");
   }, [product, sizes.length, size, options, isCustom, measurements, note, productUrl]);
+
+  const extra = unit - product.price;
+  const customSummary = extra > 0 ? `+${formatINR(extra)}` : note.trim() ? "Note added" : "Add-ons & changes";
 
   const noteBox = product.allowNote ? (
     <label className="block">
@@ -116,11 +122,28 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
         </div>
       )}
 
-      {product.sizes.length > 0 && noteBox}
-      {product.customOptions.length > 0 && (
-        <OptionGroups groups={product.customOptions} value={options} onChange={(v) => { setOptions(v); setMissing(undefined); setError(""); }} missing={missing} />
+      {(noteBox || product.customOptions.length > 0) && (
+        <div className="border border-line bg-white">
+          <button type="button" onClick={() => setCustomOpen((o) => !o)} aria-expanded={customOpen} aria-controls={`custom-${product.id}`}
+            className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left">
+            <span className="flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.18em] text-deep">
+              <SlidersHorizontal size={15} className="text-gold" /> Customise this piece
+            </span>
+            <span className="flex items-center gap-2 text-xs text-muted">
+              {customSummary}
+              <ChevronDown size={16} className={cn("text-deep transition-transform", customOpen && "rotate-180")} />
+            </span>
+          </button>
+          {customOpen && (
+            <div id={`custom-${product.id}`} className="space-y-6 border-t border-line px-4 pb-5 pt-5">
+              {product.customOptions.length > 0 && (
+                <OptionGroups groups={product.customOptions} value={options} onChange={(v) => { setOptions(v); setMissing(undefined); setError(""); }} missing={missing} />
+              )}
+              {noteBox}
+            </div>
+          )}
+        </div>
       )}
-      {product.sizes.length === 0 && noteBox}
 
       <div className="space-y-3 border-t border-line pt-7">
         {unit !== product.price && <p className="flex items-baseline justify-between text-sm text-muted">Total with your options <span className="font-serif text-2xl text-deep">{formatINR(unit)}</span></p>}

@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { checkoutSchema } from "@/lib/checkout-schema";
 import { priceCart, CartError } from "@/lib/pricing";
-import { createRazorpayOrder, razorpayEnabled } from "@/lib/razorpay";
+import { createRazorpayOrder, razorpayEnabled, RazorpayError } from "@/lib/razorpay";
 import { upsertCustomer } from "@/lib/customers";
 import { rateLimit } from "@/lib/rate-limit";
 import { normalizePhone, orderNumber } from "@/lib/utils";
@@ -43,7 +43,11 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     if (e instanceof CartError) return NextResponse.json({ error: e.message }, { status: 409 });
-    console.error("[checkout]", e);
-    return NextResponse.json({ error: "We couldn’t start the payment. Please try again." }, { status: 500 });
+    // A short reference (no secrets) lets the owner match what the customer sees to the cause; details go to the server log.
+    const ref = e instanceof RazorpayError ? `RZP-${e.status || "NET"}`
+      : (e as { cause?: { code?: string }; code?: string })?.cause?.code || (e as { code?: string })?.code ? `DB-${(e as { cause?: { code?: string } }).cause?.code ?? (e as { code?: string }).code}`
+      : "NET";
+    console.error(`[checkout] ${ref}`, e);
+    return NextResponse.json({ error: `We couldn’t start the payment. Please try again, or order on WhatsApp. (ref ${ref})` }, { status: 502 });
   }
 }
