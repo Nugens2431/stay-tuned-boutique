@@ -48,6 +48,6 @@ export async function POST(req: Request) {
       : (e as { cause?: { code?: string }; code?: string })?.cause?.code || (e as { code?: string })?.code ? `DB-${(e as { cause?: { code?: string } }).cause?.code ?? (e as { code?: string }).code}`
       : "NET";
     console.error(`[checkout] ${ref}`, e);
-    return NextResponse.json({ error: `We couldn’t start the payment. Please try again, or order on WhatsApp. (ref ${ref})` }, { status: 502 });
+    return NextResponse.json({ error: `We couldn’t start the payment. Please try again, or order on WhatsApp. (ref ${ref})` }, { status: 500 }); // not 502/504: Cloudflare replaces those with its own HTML page
   }
 }

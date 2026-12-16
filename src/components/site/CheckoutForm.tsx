@@ -57,7 +57,8 @@ export function CheckoutForm() {
           notes: g("notes") || undefined, marketingOptIn: f.get("optin") === "on",
         }),
       });
-      const data = await res.json();
+      // A proxy (Cloudflare) can answer with an HTML error page — never show raw JSON parse errors to customers.
+      const data = await res.json().catch(() => ({ error: `We couldn’t start the payment. Please try again, or order on WhatsApp. (ref HTTP-${res.status})` }));
       if (!res.ok) throw new Error(data.error);
       if (!(await loadRazorpay()) || !window.Razorpay) throw new Error("Payment window failed to load. Check your connection and try again.");
 

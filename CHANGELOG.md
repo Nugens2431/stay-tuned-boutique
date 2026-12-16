@@ -136,3 +136,7 @@
   RZP-NET = Razorpay unreachable, DB-xxxx = database). Full detail in Railway logs under [checkout].
 - Admin → Settings → System check: live Razorpay key test (live/test mode + Razorpay's exact message), database
   migration count, and "Refresh website" to clear cached pages (fixes "Product not found" after script imports).
+
+## v1.9.1
+- Checkout errors return HTTP 500 (Cloudflare replaced 502 with an HTML page → "Unexpected token '<'").
+- Checkout form tolerates non-JSON responses and shows a readable message with ref HTTP-<status>.
