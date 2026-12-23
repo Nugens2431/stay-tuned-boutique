@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
 import { useCart } from "./CartProvider";
-import { INDIAN_STATES } from "@/lib/site";
+import { INDIAN_STATES, SHIP_COUNTRIES } from "@/lib/site";
 import { formatINR } from "@/lib/utils";
 import type { CartLine } from "@/lib/cart-types";
+import { ChargedInInr } from "@/components/site/Currency";
 
 type Quote = { subtotal: number; shipping: number; discount: number; total: number };
 declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void; on: (e: string, cb: (r: unknown) => void) => void } } }
@@ -28,6 +29,8 @@ export function CheckoutForm() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [country, setCountry] = useState<string>("India");
+  const india = country === "India";
 
   const payload: CartLine[] = lines.map(({ productId, size, options, measurements, note, quantity }) => ({ productId, size, options, measurements, note, quantity }));
   const payloadKey = JSON.stringify(payload);
@@ -53,7 +56,7 @@ export function CheckoutForm() {
         body: JSON.stringify({
           lines: payload,
           customer: { name: g("name"), phone: g("phone"), email: g("email") },
-          address: { line1: g("line1"), line2: g("line2") || undefined, city: g("city"), state: g("state"), pincode: g("pincode"), country: "India" },
+          address: { line1: g("line1"), line2: g("line2") || undefined, city: g("city"), state: g("state"), pincode: g("pincode"), country },
           notes: g("notes") || undefined, marketingOptIn: f.get("optin") === "on",
         }),
       });
@@ -95,23 +98,37 @@ export function CheckoutForm() {
           <h2 className="text-3xl">Contact</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label className="sm:col-span-2"><span className="label">Full name</span><input name="name" required autoComplete="name" className="field" /></label>
-            <label><span className="label">Mobile number</span><input name="phone" required inputMode="tel" autoComplete="tel" placeholder="10-digit mobile" className="field" /></label>
+            <label><span className="label">Mobile number</span><input name="phone" required inputMode="tel" autoComplete="tel" placeholder={india ? "10-digit mobile" : "With country code, e.g. +65"} className="field" /></label>
             <label><span className="label">Email</span><input name="email" type="email" required autoComplete="email" className="field" /></label>
           </div>
         </section>
         <section>
           <h2 className="text-3xl">Shipping address</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <label className="sm:col-span-2"><span className="label">Country</span>
+              <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country-name" className="field">
+                {SHIP_COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+              </select>
+              {!india && <span className="mt-1.5 block text-xs text-muted">We ship worldwide. Delivery outside India can take longer than 3–5 days.</span>}
+            </label>
             <label className="sm:col-span-2"><span className="label">Address</span><input name="line1" required autoComplete="address-line1" placeholder="House no, street, area" className="field" /></label>
             <label className="sm:col-span-2"><span className="label">Landmark (optional)</span><input name="line2" autoComplete="address-line2" className="field" /></label>
             <label><span className="label">City</span><input name="city" required autoComplete="address-level2" className="field" /></label>
-            <label><span className="label">PIN code</span><input name="pincode" required inputMode="numeric" pattern="\d{6}" maxLength={6} autoComplete="postal-code" className="field" /></label>
-            <label className="sm:col-span-2"><span className="label">State</span>
-              <select name="state" required defaultValue="" autoComplete="address-level1" className="field">
-                <option value="" disabled>Select state</option>
-                {INDIAN_STATES.map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </label>
+            {india ? (
+              <label key="pin"><span className="label">PIN code</span><input name="pincode" required inputMode="numeric" pattern="\d{6}" maxLength={6} autoComplete="postal-code" className="field" /></label>
+            ) : (
+              <label key="postal"><span className="label">Postal code</span><input name="pincode" required maxLength={12} autoComplete="postal-code" className="field" /></label>
+            )}
+            {india ? (
+              <label key="state" className="sm:col-span-2"><span className="label">State</span>
+                <select name="state" required defaultValue="" autoComplete="address-level1" className="field">
+                  <option value="" disabled>Select state</option>
+                  {INDIAN_STATES.map((s) => <option key={s}>{s}</option>)}
+                </select>
+              </label>
+            ) : (
+              <label key="region" className="sm:col-span-2"><span className="label">State / region (optional)</span><input name="state" autoComplete="address-level1" className="field" /></label>
+            )}
             <label className="sm:col-span-2"><span className="label">Order notes (optional)</span><textarea name="notes" rows={3} maxLength={500} placeholder="Occasion date, delivery instructions…" className="field" /></label>
             <label className="flex items-center gap-3 text-sm text-muted sm:col-span-2"><input type="checkbox" name="optin" className="h-4 w-4 accent-deep" /> Send me new arrivals and offers on WhatsApp / email</label>
           </div>
@@ -141,6 +158,7 @@ export function CheckoutForm() {
           <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{quote ? (quote.shipping ? formatINR(quote.shipping) : "Free") : "—"}</dd></div>
           <div className="flex justify-between border-t border-line pt-3 font-serif text-2xl text-deep"><dt>Total</dt><dd>{quote ? formatINR(quote.total) : "—"}</dd></div>
         </dl>
+        {quote && <ChargedInInr paise={quote.total} />}
         {error && <p role="alert" className="mt-4 border border-danger/30 bg-danger/5 p-3 text-sm text-danger">{error}</p>}
         <button disabled={busy || !quote} className="btn-primary mt-6 w-full"><Lock size={14} /> {busy ? "Processing…" : quote ? `Pay ${formatINR(quote.total)}` : "Loading…"}</button>
         <p className="mt-4 text-center text-xs text-muted">Secure payment via Razorpay — UPI, cards, netbanking & wallets.</p>

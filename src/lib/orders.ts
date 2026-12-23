@@ -40,7 +40,7 @@ async function notifyOrderPaid(o: typeof schema.orders.$inferSelect, items: (typ
     .map(([k, v]) => `<tr><td style="padding:4px 0;color:#7a8486">${k}</td><td style="padding:4px 0;text-align:right">${formatINR(Number(v))}</td></tr>`).join("");
   const table = `<table style="width:100%;border-collapse:collapse;font-size:14px">${rows}${totals}<tr><td style="padding-top:10px"><b>Total paid</b></td><td style="text-align:right;padding-top:10px"><b>${formatINR(o.total)}</b></td></tr></table>`;
   const a = o.shippingAddress;
-  const address = [a.line1, a.line2, `${a.city}, ${a.state} – ${a.pincode}`, a.country].filter(Boolean).join("\n");
+  const address = [a.line1, a.line2, `${a.city}${a.state ? `, ${a.state}` : ""} – ${a.pincode}`, a.country].filter(Boolean).join("\n");
 
   const jobs: Promise<unknown>[] = [];
   if (o.customerEmail) {

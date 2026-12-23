@@ -2,7 +2,8 @@
 import { Check } from "lucide-react";
 import type { CustomOptionGroup } from "@/db/schema";
 import { chosenLabels, isFreeText, isMulti, isOptionVisible, MULTI_SEP, optionDelta, pruneHidden } from "@/lib/options";
-import { cn, formatINR } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { useMoney } from "@/components/site/Currency";
 
 /** Renders a product's option groups. Child groups (showIf) slide in under the choice that reveals them. */
 export function OptionGroups({ groups, value, onChange, missing }: {
@@ -13,7 +14,8 @@ export function OptionGroups({ groups, value, onChange, missing }: {
     if (v === undefined || v === "") delete n[name]; else n[name] = v;
     onChange(pruneHidden(groups, n));
   };
-  const price = (d: number, on: boolean) => d > 0 && <span className={on ? "text-gold" : "text-muted"}> +{formatINR(d)}</span>;
+  const { fmt } = useMoney();
+  const price = (d: number, on: boolean) => d > 0 && <span className={on ? "text-gold" : "text-muted"}> +{fmt(d)}</span>;
 
   return (
     <div className="space-y-6">
@@ -55,7 +57,7 @@ export function OptionGroups({ groups, value, onChange, missing }: {
           control = (
             <select id={id} value={value[g.name] ?? ""} onChange={(e) => set(g.name, e.target.value || undefined)} className={cn("field py-3", err && "border-danger")}>
               {!(g.required && !g.showIf) && <option value="">{g.placeholder || `Select ${g.name.toLowerCase()}`}</option>}
-              {g.choices.map((c) => <option key={c.label} value={c.label}>{c.label}{c.priceDelta > 0 ? ` (+${formatINR(c.priceDelta)})` : ""}</option>)}
+              {g.choices.map((c) => <option key={c.label} value={c.label}>{c.label}{c.priceDelta > 0 ? ` (+${fmt(c.priceDelta)})` : ""}</option>)}
             </select>
           );
         } else {

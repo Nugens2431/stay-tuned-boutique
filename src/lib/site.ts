@@ -29,4 +29,7 @@ export const MEASUREMENT_FIELDS = [
   { key: "neckBack", label: "Back neck depth" },
 ] as const;
 
+/** Countries offered at checkout (India first). Orders outside India are accepted; delivery time may vary. */
+export const SHIP_COUNTRIES = ["India", "Singapore", "United Arab Emirates", "United States", "United Kingdom", "Malaysia", "Australia", "Canada", "Qatar", "Saudi Arabia", "Kuwait", "Oman", "Bahrain", "Sri Lanka", "New Zealand", "Germany", "France", "Netherlands", "Ireland"] as const;
+
 export const INDIAN_STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"];

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
 import { useCart } from "./CartProvider";
-import { formatINR } from "@/lib/utils";
+import { Price } from "@/components/site/Currency";
 
 export function CartView() {
   const { lines, ready, subtotal, setQty, remove } = useCart();
@@ -34,14 +34,14 @@ export function CartView() {
                   <span className="w-8 text-center text-sm">{l.quantity}</span>
                   <button onClick={() => setQty(l.key, l.quantity + 1)} className="p-2.5" aria-label="Increase"><Plus size={14} /></button>
                 </div>
-                <span className="font-medium text-deep">{formatINR(l.unitPrice * l.quantity)}</span>
+                <span className="font-medium text-deep"><Price paise={l.unitPrice * l.quantity} /></span>
               </div>
             </div>
           </li>
         ))}
       </ul>
       <aside className="h-fit bg-white p-8 ring-1 ring-line">
-        <div className="flex justify-between font-serif text-2xl text-deep"><span>Subtotal</span><span>{formatINR(subtotal)}</span></div>
+        <div className="flex justify-between font-serif text-2xl text-deep"><span>Subtotal</span><Price paise={subtotal} /></div>
         <p className="mt-2 text-xs text-muted">Shipping and final total are confirmed at checkout.</p>
         <Link href="/checkout" className="btn-primary mt-6 w-full">Proceed to checkout</Link>
         <Link href="/shop" className="mt-4 block text-center text-[11px] uppercase tracking-[0.2em] text-deep hover:underline">Continue shopping</Link>

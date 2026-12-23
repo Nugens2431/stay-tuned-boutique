@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { formatINR } from "@/lib/utils";
 import { toPublicProduct } from "@/lib/product-public";
 import { CardActions } from "./CardActions";
 import type { CustomOptionGroup, SizeChartTable } from "@/db/schema";
+import { Price } from "@/components/site/Currency";
 
 export type CardProduct = {
   id: string; name: string; slug: string; price: number; compareAtPrice: number | null; madeToOrder: boolean; isSoldOut: boolean; leadTimeDays: number | null;
@@ -36,8 +36,8 @@ export function ProductCard({ product, priority }: { product: CardProduct; prior
       <div className="pt-4 text-center">
         <h3 className="font-serif text-lg leading-snug text-deep transition group-hover:text-aqua-teal sm:text-xl">{product.name}</h3>
         <p className="mt-1.5 text-sm text-ink">
-          <span className="font-medium">{formatINR(product.price)}</span>
-          {off > 0 && <span className="ml-2 text-muted line-through">{formatINR(product.compareAtPrice!)}</span>}
+          <span className="font-medium"><Price paise={product.price} /></span>
+          {off > 0 && <span className="ml-2 text-muted line-through"><Price paise={product.compareAtPrice!} /></span>}
         </p>
       </div>
     </Link>

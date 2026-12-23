@@ -1,0 +1,1835 @@
+{
+ "source": "Client WhatsApp stock list, 18–23 Dec 2026 (price + largest size per piece)",
+ "new": [
+  {
+   "slug": "lemon-floral-block-print-cotton-suit-set",
+   "name": "Lemon Floral Block-Print Cotton Suit Set",
+   "cat": "suit-sets",
+   "price": 1999,
+   "top": "M",
+   "colors": [
+    "Lemon yellow",
+    "Pink"
+   ],
+   "fabric": "Cotton",
+   "images": [
+    "lemon-floral-block-print-cotton-suit-set-1.jpg"
+   ],
+   "ref": 1
+  },
+  {
+   "slug": "aqua-embellished-yoke-anarkali-set",
+   "name": "Aqua Embellished-Yoke Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2500,
+   "top": "XXL",
+   "colors": [
+    "Aqua",
+    "Blush"
+   ],
+   "fabric": null,
+   "images": [
+    "aqua-embellished-yoke-anarkali-set-1.jpg"
+   ],
+   "ref": 2
+  },
+  {
+   "slug": "brown-embroidered-yoke-anarkali-set",
+   "name": "Brown Embroidered-Yoke Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2450,
+   "top": "M",
+   "colors": [
+    "Chocolate brown"
+   ],
+   "fabric": null,
+   "images": [
+    "brown-embroidered-yoke-anarkali-set-1.jpg",
+    "brown-embroidered-yoke-anarkali-set-2.jpg"
+   ],
+   "ref": 3
+  },
+  {
+   "slug": "ivory-embroidered-kurta-with-kalamkari-dupatta",
+   "name": "Ivory Embroidered Kurta with Kalamkari Dupatta",
+   "cat": "suit-sets",
+   "price": 3500,
+   "top": "XXL",
+   "colors": [
+    "Ivory",
+    "Multicolour"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-embroidered-kurta-with-kalamkari-dupatta-1.jpg"
+   ],
+   "ref": 4
+  },
+  {
+   "slug": "aqua-jewelled-neckline-suit-set",
+   "name": "Aqua Jewelled-Neckline Suit Set",
+   "cat": "suit-sets",
+   "price": 3250,
+   "top": "XXL",
+   "colors": [
+    "Aqua"
+   ],
+   "fabric": null,
+   "images": [
+    "aqua-jewelled-neckline-suit-set-1.jpg"
+   ],
+   "ref": 6
+  },
+  {
+   "slug": "ivory-floral-yoke-anarkali-set",
+   "name": "Ivory Floral-Yoke Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2500,
+   "top": "XXXL",
+   "colors": [
+    "Ivory",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-floral-yoke-anarkali-set-1.jpg",
+    "ivory-floral-yoke-anarkali-set-2.jpg"
+   ],
+   "ref": 7
+  },
+  {
+   "slug": "teal-embroidered-anarkali-set",
+   "name": "Teal Embroidered Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2150,
+   "top": "XXL",
+   "colors": [
+    "Teal"
+   ],
+   "fabric": null,
+   "images": [
+    "teal-embroidered-anarkali-set-1.jpg"
+   ],
+   "ref": 8
+  },
+  {
+   "slug": "caramel-floral-embroidered-kurta",
+   "name": "Caramel Floral-Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 1900,
+   "top": "L",
+   "colors": [
+    "Caramel",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "caramel-floral-embroidered-kurta-1.jpg",
+    "caramel-floral-embroidered-kurta-2.jpg"
+   ],
+   "ref": 9
+  },
+  {
+   "slug": "blush-peacock-print-suit-set",
+   "name": "Blush Peacock-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 2600,
+   "top": "XXL",
+   "colors": [
+    "Blush pink"
+   ],
+   "fabric": null,
+   "images": [
+    "blush-peacock-print-suit-set-1.jpg"
+   ],
+   "ref": 10
+  },
+  {
+   "slug": "white-lotus-embroidered-kurta",
+   "name": "White Lotus-Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 2300,
+   "top": "XXL",
+   "colors": [
+    "White",
+    "Olive"
+   ],
+   "fabric": null,
+   "images": [
+    "white-lotus-embroidered-kurta-1.jpg"
+   ],
+   "ref": 12
+  },
+  {
+   "slug": "lilac-pintuck-anarkali",
+   "name": "Lilac Pintuck Anarkali",
+   "cat": "anarkalis",
+   "price": 2050,
+   "top": "XXL",
+   "colors": [
+    "Lilac"
+   ],
+   "fabric": null,
+   "images": [
+    "lilac-pintuck-anarkali-1.jpg"
+   ],
+   "ref": 13
+  },
+  {
+   "slug": "grey-pintuck-anarkali-with-dupatta",
+   "name": "Grey Pintuck Anarkali with Dupatta",
+   "cat": "anarkalis",
+   "price": 2050,
+   "top": "XXL",
+   "colors": [
+    "Grey"
+   ],
+   "fabric": null,
+   "images": [
+    "grey-pintuck-anarkali-with-dupatta-1.jpg"
+   ],
+   "ref": 14
+  },
+  {
+   "slug": "rani-pink-bandhani-suit-set",
+   "name": "Rani Pink Bandhani Suit Set",
+   "cat": "suit-sets",
+   "price": 2600,
+   "top": "XXL",
+   "colors": [
+    "Rani pink"
+   ],
+   "fabric": null,
+   "images": [
+    "rani-pink-bandhani-suit-set-1.jpg",
+    "rani-pink-bandhani-suit-set-2.jpg"
+   ],
+   "ref": 15
+  },
+  {
+   "slug": "orange-embellished-suit-with-printed-dupatta",
+   "name": "Orange Embellished Suit with Printed Dupatta",
+   "cat": "suit-sets",
+   "price": 4800,
+   "top": "XL",
+   "colors": [
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "orange-embellished-suit-with-printed-dupatta-1.jpg",
+    "orange-embellished-suit-with-printed-dupatta-2.jpg"
+   ],
+   "ref": 16
+  },
+  {
+   "slug": "teal-floral-embroidered-suit-set",
+   "name": "Teal Floral-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 1550,
+   "top": "XXL",
+   "colors": [
+    "Teal",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "teal-floral-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 17
+  },
+  {
+   "slug": "rose-pink-embroidered-suit-with-grey-dupatta",
+   "name": "Rose Pink Embroidered Suit with Grey Dupatta",
+   "cat": "suit-sets",
+   "price": 2650,
+   "top": "XXL",
+   "colors": [
+    "Rose pink",
+    "Grey"
+   ],
+   "fabric": null,
+   "images": [
+    "rose-pink-embroidered-suit-with-grey-dupatta-1.jpg"
+   ],
+   "ref": 18
+  },
+  {
+   "slug": "pastel-tie-dye-mirror-neck-suit-set",
+   "name": "Pastel Tie-Dye Mirror-Neck Suit Set",
+   "cat": "suit-sets",
+   "price": 1900,
+   "top": "L",
+   "colors": [
+    "Pastel multicolour"
+   ],
+   "fabric": null,
+   "images": [
+    "pastel-tie-dye-mirror-neck-suit-set-1.jpg"
+   ],
+   "ref": 19
+  },
+  {
+   "slug": "mustard-paisley-print-suit-set",
+   "name": "Mustard Paisley Print Suit Set",
+   "cat": "suit-sets",
+   "price": 1600,
+   "top": "M",
+   "colors": [
+    "Mustard",
+    "Blue"
+   ],
+   "fabric": null,
+   "images": [
+    "mustard-paisley-print-suit-set-1.jpg"
+   ],
+   "ref": 20
+  },
+  {
+   "slug": "turquoise-embroidered-yoke-suit-set",
+   "name": "Turquoise Embroidered-Yoke Suit Set",
+   "cat": "suit-sets",
+   "price": 2350,
+   "top": "XL",
+   "colors": [
+    "Turquoise"
+   ],
+   "fabric": null,
+   "images": [
+    "turquoise-embroidered-yoke-suit-set-1.jpg"
+   ],
+   "ref": 21
+  },
+  {
+   "slug": "pink-and-blue-block-print-suit-set",
+   "name": "Pink and Blue Block-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 1850,
+   "top": "XXL",
+   "colors": [
+    "Pink",
+    "Blue"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-and-blue-block-print-suit-set-1.jpg",
+    "pink-and-blue-block-print-suit-set-2.jpg"
+   ],
+   "ref": 22
+  },
+  {
+   "slug": "white-floral-embroidered-suit-set",
+   "name": "White Floral-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 1900,
+   "top": "XXL",
+   "colors": [
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "white-floral-embroidered-suit-set-1.jpg",
+    "white-floral-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 23
+  },
+  {
+   "slug": "pink-floral-block-print-suit-set",
+   "name": "Pink Floral Block-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 2200,
+   "top": "M",
+   "colors": [
+    "Pink",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-floral-block-print-suit-set-1.jpg",
+    "pink-floral-block-print-suit-set-2.jpg"
+   ],
+   "ref": 24
+  },
+  {
+   "slug": "pink-floral-applique-suit-set",
+   "name": "Pink Floral Appliqué Suit Set",
+   "cat": "suit-sets",
+   "price": 1950,
+   "top": "XXL",
+   "colors": [
+    "Pink",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-floral-applique-suit-set-1.jpg",
+    "pink-floral-applique-suit-set-2.jpg"
+   ],
+   "ref": 25
+  },
+  {
+   "slug": "lilac-embroidered-suit-set",
+   "name": "Lilac Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2200,
+   "top": "XXXL",
+   "colors": [
+    "Lilac"
+   ],
+   "fabric": null,
+   "images": [
+    "lilac-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 26
+  },
+  {
+   "slug": "yellow-floral-print-suit-set",
+   "name": "Yellow Floral Print Suit Set",
+   "cat": "suit-sets",
+   "price": 1250,
+   "top": "S",
+   "colors": [
+    "Yellow",
+    "Ivory"
+   ],
+   "fabric": null,
+   "images": [
+    "yellow-floral-print-suit-set-1.jpg"
+   ],
+   "ref": 27
+  },
+  {
+   "slug": "pink-kurta-with-striped-printed-dupatta",
+   "name": "Pink Kurta with Striped Printed Dupatta",
+   "cat": "suit-sets",
+   "price": 3500,
+   "top": "XXXL",
+   "colors": [
+    "Pink",
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-kurta-with-striped-printed-dupatta-1.jpg",
+    "pink-kurta-with-striped-printed-dupatta-2.jpg"
+   ],
+   "ref": 28
+  },
+  {
+   "slug": "sage-green-floral-embroidered-kurta",
+   "name": "Sage Green Floral-Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 2100,
+   "top": "XXL",
+   "colors": [
+    "Sage green"
+   ],
+   "fabric": null,
+   "images": [
+    "sage-green-floral-embroidered-kurta-1.jpg",
+    "sage-green-floral-embroidered-kurta-2.jpg"
+   ],
+   "ref": 30
+  },
+  {
+   "slug": "red-embroidered-suit-set",
+   "name": "Red Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 1650,
+   "top": "XXL",
+   "colors": [
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "red-embroidered-suit-set-1.jpg",
+    "red-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 31
+  },
+  {
+   "slug": "indigo-floral-embroidered-kurta-set",
+   "name": "Indigo Floral-Embroidered Kurta Set",
+   "cat": "suit-sets",
+   "price": 1650,
+   "top": "XXL",
+   "colors": [
+    "Indigo"
+   ],
+   "fabric": null,
+   "images": [
+    "indigo-floral-embroidered-kurta-set-1.jpg"
+   ],
+   "ref": 32
+  },
+  {
+   "slug": "powder-blue-layered-kurta-set",
+   "name": "Powder Blue Layered Kurta Set",
+   "cat": "suit-sets",
+   "price": 2350,
+   "top": "XXXL",
+   "colors": [
+    "Powder blue",
+    "Teal"
+   ],
+   "fabric": null,
+   "images": [
+    "powder-blue-layered-kurta-set-1.jpg"
+   ],
+   "ref": 33
+  },
+  {
+   "slug": "ivory-floral-print-suit-with-lime-ombre",
+   "name": "Ivory Floral Print Suit with Lime Ombré",
+   "cat": "suit-sets",
+   "price": 2600,
+   "top": "XXL",
+   "colors": [
+    "Ivory",
+    "Lime"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-floral-print-suit-with-lime-ombre-1.jpg"
+   ],
+   "ref": 35
+  },
+  {
+   "slug": "cream-kurta-with-red-floral-print",
+   "name": "Cream Kurta with Red Floral Print",
+   "cat": "kurtis",
+   "price": 2900,
+   "top": "XXXL",
+   "colors": [
+    "Cream",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "cream-kurta-with-red-floral-print-1.jpg"
+   ],
+   "ref": 36
+  },
+  {
+   "slug": "purple-embroidered-suit-set",
+   "name": "Purple Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2100,
+   "top": "XL",
+   "colors": [
+    "Purple"
+   ],
+   "fabric": null,
+   "images": [
+    "purple-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 40
+  },
+  {
+   "slug": "blush-pink-embroidered-anarkali",
+   "name": "Blush Pink Embroidered Anarkali",
+   "cat": "anarkalis",
+   "price": 2950,
+   "top": "XXL",
+   "colors": [
+    "Blush pink"
+   ],
+   "fabric": null,
+   "images": [
+    "blush-pink-embroidered-anarkali-1.jpg"
+   ],
+   "ref": 41
+  },
+  {
+   "slug": "mint-floral-ombre-suit-set",
+   "name": "Mint Floral Ombré Suit Set",
+   "cat": "suit-sets",
+   "price": 2900,
+   "top": "XL",
+   "colors": [
+    "Mint",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "mint-floral-ombre-suit-set-1.jpg"
+   ],
+   "ref": 42
+  },
+  {
+   "slug": "orchid-pink-embroidered-kurta-set",
+   "name": "Orchid Pink Embroidered Kurta Set",
+   "cat": "suit-sets",
+   "price": 1999,
+   "top": "XXL",
+   "colors": [
+    "Orchid pink"
+   ],
+   "fabric": null,
+   "images": [
+    "orchid-pink-embroidered-kurta-set-1.jpg",
+    "orchid-pink-embroidered-kurta-set-2.jpg"
+   ],
+   "ref": 43
+  },
+  {
+   "slug": "red-embroidered-anarkali-set",
+   "name": "Red Embroidered Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2450,
+   "top": "M",
+   "colors": [
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "red-embroidered-anarkali-set-1.jpg",
+    "red-embroidered-anarkali-set-2.jpg"
+   ],
+   "ref": 44
+  },
+  {
+   "slug": "violet-embroidered-suit-set",
+   "name": "Violet Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2100,
+   "top": "XXL",
+   "colors": [
+    "Violet"
+   ],
+   "fabric": null,
+   "images": [
+    "violet-embroidered-suit-set-1.jpg",
+    "violet-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 46
+  },
+  {
+   "slug": "steel-blue-lotus-embroidered-kurta",
+   "name": "Steel Blue Lotus-Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 2050,
+   "top": "XXXL",
+   "colors": [
+    "Steel blue"
+   ],
+   "fabric": null,
+   "images": [
+    "steel-blue-lotus-embroidered-kurta-1.jpg"
+   ],
+   "ref": 47
+  },
+  {
+   "slug": "blush-pink-tie-neck-embroidered-suit-set",
+   "name": "Blush Pink Tie-Neck Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 3300,
+   "top": "XXXL",
+   "colors": [
+    "Blush pink"
+   ],
+   "fabric": null,
+   "images": [
+    "blush-pink-tie-neck-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 48
+  },
+  {
+   "slug": "peacock-blue-pearl-embroidered-suit-set",
+   "name": "Peacock Blue Pearl-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2100,
+   "top": "XXXL",
+   "colors": [
+    "Peacock blue"
+   ],
+   "fabric": null,
+   "images": [
+    "peacock-blue-pearl-embroidered-suit-set-1.jpg",
+    "peacock-blue-pearl-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 49
+  },
+  {
+   "slug": "sky-blue-embroidered-kurta",
+   "name": "Sky Blue Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 2100,
+   "top": "XXXL",
+   "colors": [
+    "Sky blue"
+   ],
+   "fabric": null,
+   "images": [
+    "sky-blue-embroidered-kurta-1.jpg"
+   ],
+   "ref": 50
+  },
+  {
+   "slug": "aqua-zari-embroidered-suit-set",
+   "name": "Aqua Zari-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2600,
+   "top": "XXL",
+   "colors": [
+    "Aqua"
+   ],
+   "fabric": null,
+   "images": [
+    "aqua-zari-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 52
+  },
+  {
+   "slug": "peach-embroidered-suit-with-lilac-dupatta",
+   "name": "Peach Embroidered Suit with Lilac Dupatta",
+   "cat": "suit-sets",
+   "price": 2600,
+   "top": "XXXL",
+   "colors": [
+    "Peach",
+    "Lilac"
+   ],
+   "fabric": null,
+   "images": [
+    "peach-embroidered-suit-with-lilac-dupatta-1.jpg"
+   ],
+   "ref": 53
+  },
+  {
+   "slug": "orange-embroidered-suit-set",
+   "name": "Orange Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 1950,
+   "top": "XXL",
+   "colors": [
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "orange-embroidered-suit-set-1.jpg",
+    "orange-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 54
+  },
+  {
+   "slug": "ivory-lotus-print-suit-with-purple-dupatta",
+   "name": "Ivory Lotus Print Suit with Purple Dupatta",
+   "cat": "suit-sets",
+   "price": 1900,
+   "top": "XXL",
+   "colors": [
+    "Ivory",
+    "Purple"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-lotus-print-suit-with-purple-dupatta-1.jpg"
+   ],
+   "ref": 56
+  },
+  {
+   "slug": "lavender-lace-yoke-pintuck-suit-set",
+   "name": "Lavender Lace-Yoke Pintuck Suit Set",
+   "cat": "suit-sets",
+   "price": 2500,
+   "top": "XXL",
+   "colors": [
+    "Lavender"
+   ],
+   "fabric": null,
+   "images": [
+    "lavender-lace-yoke-pintuck-suit-set-1.jpg",
+    "lavender-lace-yoke-pintuck-suit-set-2.jpg",
+    "lavender-lace-yoke-pintuck-suit-set-3.jpg"
+   ],
+   "ref": 57
+  },
+  {
+   "slug": "pink-block-print-anarkali-set",
+   "name": "Pink Block-Print Anarkali Set",
+   "cat": "anarkalis",
+   "price": 1999,
+   "top": "XL",
+   "colors": [
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-block-print-anarkali-set-1.jpg"
+   ],
+   "ref": 58
+  },
+  {
+   "slug": "yellow-floral-print-anarkali-with-gota-yoke",
+   "name": "Yellow Floral Print Anarkali with Gota Yoke",
+   "cat": "anarkalis",
+   "price": 2300,
+   "top": "XL",
+   "colors": [
+    "Yellow",
+    "Grey"
+   ],
+   "fabric": null,
+   "images": [
+    "yellow-floral-print-anarkali-with-gota-yoke-1.jpg"
+   ],
+   "ref": 59
+  },
+  {
+   "slug": "mauve-grey-embellished-suit-set",
+   "name": "Mauve Grey Embellished Suit Set",
+   "cat": "suit-sets",
+   "price": 2950,
+   "top": "XXL",
+   "colors": [
+    "Mauve grey"
+   ],
+   "fabric": null,
+   "images": [
+    "mauve-grey-embellished-suit-set-1.jpg",
+    "mauve-grey-embellished-suit-set-2.jpg"
+   ],
+   "ref": 60
+  },
+  {
+   "slug": "aqua-embellished-suit-set",
+   "name": "Aqua Embellished Suit Set",
+   "cat": "suit-sets",
+   "price": 2950,
+   "top": "XXL",
+   "colors": [
+    "Aqua"
+   ],
+   "fabric": null,
+   "images": [
+    "aqua-embellished-suit-set-1.jpg"
+   ],
+   "ref": 61
+  },
+  {
+   "slug": "blush-floral-gown-with-wine-ombre-dupatta",
+   "name": "Blush Floral Gown with Wine Ombré Dupatta",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XL",
+   "colors": [
+    "Blush pink",
+    "Wine"
+   ],
+   "fabric": null,
+   "images": [
+    "blush-floral-gown-with-wine-ombre-dupatta-1.jpg",
+    "blush-floral-gown-with-wine-ombre-dupatta-2.jpg"
+   ],
+   "ref": 62
+  },
+  {
+   "slug": "white-floral-embroidered-gown",
+   "name": "White Floral-Embroidered Gown",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XL",
+   "colors": [
+    "White",
+    "Coral"
+   ],
+   "fabric": null,
+   "images": [
+    "white-floral-embroidered-gown-1.jpg"
+   ],
+   "ref": 63
+  },
+  {
+   "slug": "ivory-floral-print-gown-with-dupatta",
+   "name": "Ivory Floral Print Gown with Dupatta",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XL",
+   "colors": [
+    "Ivory",
+    "Peach"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-floral-print-gown-with-dupatta-1.jpg"
+   ],
+   "ref": 64
+  },
+  {
+   "slug": "ivory-floral-print-sleeveless-gown",
+   "name": "Ivory Floral Print Sleeveless Gown",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XL",
+   "colors": [
+    "Ivory",
+    "Multicolour"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-floral-print-sleeveless-gown-1.jpg"
+   ],
+   "ref": 65
+  },
+  {
+   "slug": "mint-embroidered-gown-with-dupatta",
+   "name": "Mint Embroidered Gown with Dupatta",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XXL",
+   "colors": [
+    "Mint"
+   ],
+   "fabric": null,
+   "images": [
+    "mint-embroidered-gown-with-dupatta-1.jpg"
+   ],
+   "ref": 66
+  },
+  {
+   "slug": "peach-floral-gown-with-dupatta",
+   "name": "Peach Floral Gown with Dupatta",
+   "cat": "anarkalis",
+   "price": 1700,
+   "top": "XXL",
+   "colors": [
+    "Peach"
+   ],
+   "fabric": null,
+   "images": [
+    "peach-floral-gown-with-dupatta-1.jpg",
+    "peach-floral-gown-with-dupatta-2.jpg"
+   ],
+   "ref": 67
+  },
+  {
+   "slug": "pink-zari-stripe-angrakha-suit-set",
+   "name": "Pink Zari-Stripe Angrakha Suit Set",
+   "cat": "suit-sets",
+   "price": 2999,
+   "top": "M",
+   "colors": [
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-zari-stripe-angrakha-suit-set-1.jpg",
+    "pink-zari-stripe-angrakha-suit-set-2.jpg"
+   ],
+   "ref": 69
+  },
+  {
+   "slug": "mint-embroidered-suit-with-bottle-green-dupatta",
+   "name": "Mint Embroidered Suit with Bottle-Green Dupatta",
+   "cat": "suit-sets",
+   "price": 4500,
+   "top": "M",
+   "colors": [
+    "Mint",
+    "Bottle green"
+   ],
+   "fabric": null,
+   "images": [
+    "mint-embroidered-suit-with-bottle-green-dupatta-1.jpg"
+   ],
+   "ref": 70
+  },
+  {
+   "slug": "lime-green-floral-embroidered-anarkali",
+   "name": "Lime Green Floral-Embroidered Anarkali",
+   "cat": "anarkalis",
+   "price": 2200,
+   "top": "XL",
+   "colors": [
+    "Lime green"
+   ],
+   "fabric": null,
+   "images": [
+    "lime-green-floral-embroidered-anarkali-1.jpg"
+   ],
+   "ref": 71
+  },
+  {
+   "slug": "royal-blue-floral-embroidered-anarkali",
+   "name": "Royal Blue Floral-Embroidered Anarkali",
+   "cat": "anarkalis",
+   "price": 1600,
+   "top": "XXL",
+   "colors": [
+    "Royal blue"
+   ],
+   "fabric": null,
+   "images": [
+    "royal-blue-floral-embroidered-anarkali-1.jpg"
+   ],
+   "ref": 72
+  },
+  {
+   "slug": "powder-blue-embroidered-suit-with-red-dupatta",
+   "name": "Powder Blue Embroidered Suit with Red Dupatta",
+   "cat": "suit-sets",
+   "price": 2300,
+   "top": "XXXL",
+   "colors": [
+    "Powder blue",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "powder-blue-embroidered-suit-with-red-dupatta-1.jpg",
+    "powder-blue-embroidered-suit-with-red-dupatta-2.jpg"
+   ],
+   "ref": 73
+  },
+  {
+   "slug": "beige-leaf-applique-anarkali-set",
+   "name": "Beige Leaf-Appliqué Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2300,
+   "top": "XXL",
+   "colors": [
+    "Beige"
+   ],
+   "fabric": null,
+   "images": [
+    "beige-leaf-applique-anarkali-set-1.jpg"
+   ],
+   "ref": 74
+  },
+  {
+   "slug": "beige-floral-yoke-anarkali-set",
+   "name": "Beige Floral-Yoke Anarkali Set",
+   "cat": "anarkalis",
+   "price": 2200,
+   "top": "XXL",
+   "colors": [
+    "Beige"
+   ],
+   "fabric": null,
+   "images": [
+    "beige-floral-yoke-anarkali-set-1.jpg"
+   ],
+   "ref": 75
+  },
+  {
+   "slug": "teal-square-neck-anarkali",
+   "name": "Teal Square-Neck Anarkali",
+   "cat": "anarkalis",
+   "price": 2200,
+   "top": "XXXL",
+   "colors": [
+    "Teal"
+   ],
+   "fabric": null,
+   "images": [
+    "teal-square-neck-anarkali-1.jpg",
+    "teal-square-neck-anarkali-2.jpg"
+   ],
+   "ref": 76
+  },
+  {
+   "slug": "powder-blue-pintuck-kurta",
+   "name": "Powder Blue Pintuck Kurta",
+   "cat": "kurtis",
+   "price": 2450,
+   "top": "XXL",
+   "colors": [
+    "Powder blue"
+   ],
+   "fabric": null,
+   "images": [
+    "powder-blue-pintuck-kurta-1.jpg"
+   ],
+   "ref": 77
+  },
+  {
+   "slug": "sky-blue-floral-embroidered-anarkali",
+   "name": "Sky Blue Floral-Embroidered Anarkali",
+   "cat": "anarkalis",
+   "price": 1950,
+   "top": "XXXL",
+   "colors": [
+    "Sky blue"
+   ],
+   "fabric": null,
+   "images": [
+    "sky-blue-floral-embroidered-anarkali-1.jpg",
+    "sky-blue-floral-embroidered-anarkali-2.jpg"
+   ],
+   "ref": 78
+  },
+  {
+   "slug": "pista-green-embroidered-suit-set",
+   "name": "Pista Green Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2750,
+   "top": "XXL",
+   "colors": [
+    "Pista green",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pista-green-embroidered-suit-set-1.jpg",
+    "pista-green-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 79
+  },
+  {
+   "slug": "white-floral-print-suit-set",
+   "name": "White Floral Print Suit Set",
+   "cat": "suit-sets",
+   "price": 1900,
+   "top": "M",
+   "colors": [
+    "White",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "white-floral-print-suit-set-1.jpg"
+   ],
+   "ref": 80
+  },
+  {
+   "slug": "orange-gota-peplum-sharara-set",
+   "name": "Orange Gota Peplum Sharara Set",
+   "cat": "suit-sets",
+   "price": 2800,
+   "top": "L",
+   "colors": [
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "orange-gota-peplum-sharara-set-1.jpg"
+   ],
+   "ref": 84
+  },
+  {
+   "slug": "white-kurta-with-yellow-floral-print",
+   "name": "White Kurta with Yellow Floral Print",
+   "cat": "kurtis",
+   "price": 999,
+   "top": "XXL",
+   "colors": [
+    "White",
+    "Yellow"
+   ],
+   "fabric": null,
+   "images": [
+    "white-kurta-with-yellow-floral-print-1.jpg",
+    "white-kurta-with-yellow-floral-print-2.jpg"
+   ],
+   "ref": 85
+  },
+  {
+   "slug": "ivory-kurta-with-black-printed-dupatta",
+   "name": "Ivory Kurta with Black Printed Dupatta",
+   "cat": "suit-sets",
+   "price": 2200,
+   "top": "XXL",
+   "colors": [
+    "Ivory",
+    "Black"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-kurta-with-black-printed-dupatta-1.jpg"
+   ],
+   "ref": 86
+  },
+  {
+   "slug": "blush-pink-embroidered-suit-with-printed-dupatta",
+   "name": "Blush Pink Embroidered Suit with Printed Dupatta",
+   "cat": "suit-sets",
+   "price": 1900,
+   "top": "XXL",
+   "colors": [
+    "Blush pink"
+   ],
+   "fabric": null,
+   "images": [
+    "blush-pink-embroidered-suit-with-printed-dupatta-1.jpg",
+    "blush-pink-embroidered-suit-with-printed-dupatta-2.jpg"
+   ],
+   "ref": 87
+  },
+  {
+   "slug": "magenta-embellished-suit-set",
+   "name": "Magenta Embellished Suit Set",
+   "cat": "suit-sets",
+   "price": 2200,
+   "top": "XXXL",
+   "colors": [
+    "Magenta"
+   ],
+   "fabric": null,
+   "images": [
+    "magenta-embellished-suit-set-1.jpg",
+    "magenta-embellished-suit-set-2.jpg"
+   ],
+   "ref": 89
+  },
+  {
+   "slug": "rust-orange-embellished-suit-set",
+   "name": "Rust Orange Embellished Suit Set",
+   "cat": "suit-sets",
+   "price": 2500,
+   "top": "XL",
+   "colors": [
+    "Rust orange"
+   ],
+   "fabric": null,
+   "images": [
+    "rust-orange-embellished-suit-set-1.jpg"
+   ],
+   "ref": 90
+  },
+  {
+   "slug": "rust-orange-suit-with-pink-embroidered-yoke",
+   "name": "Rust Orange Suit with Pink Embroidered Yoke",
+   "cat": "suit-sets",
+   "price": 2350,
+   "top": "XXXL",
+   "colors": [
+    "Rust orange",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "rust-orange-suit-with-pink-embroidered-yoke-1.jpg"
+   ],
+   "ref": 91
+  },
+  {
+   "slug": "ivory-anarkali-with-pink-accents",
+   "name": "Ivory Anarkali with Pink Accents",
+   "cat": "anarkalis",
+   "price": 3900,
+   "top": "L",
+   "colors": [
+    "Ivory",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-anarkali-with-pink-accents-1.jpg"
+   ],
+   "ref": 92
+  },
+  {
+   "slug": "pale-pista-embroidered-neck-kurta",
+   "name": "Pale Pista Embroidered-Neck Kurta",
+   "cat": "kurtis",
+   "price": 2100,
+   "top": "XXL",
+   "colors": [
+    "Pale pista"
+   ],
+   "fabric": null,
+   "images": [
+    "pale-pista-embroidered-neck-kurta-1.jpg"
+   ],
+   "ref": 94
+  },
+  {
+   "slug": "olive-green-embroidered-kurta",
+   "name": "Olive Green Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 1350,
+   "top": "XXL",
+   "colors": [
+    "Olive green"
+   ],
+   "fabric": null,
+   "images": [
+    "olive-green-embroidered-kurta-1.jpg"
+   ],
+   "ref": 95
+  },
+  {
+   "slug": "black-and-white-stripe-embroidered-kurta-set",
+   "name": "Black and White Stripe Embroidered Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "XXL",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "black-and-white-stripe-embroidered-kurta-set-1.jpg"
+   ],
+   "ref": 96
+  },
+  {
+   "slug": "white-fruit-print-kurta-set",
+   "name": "White Fruit-Print Kurta Set",
+   "cat": "kurtis",
+   "price": 1100,
+   "top": "XXL",
+   "colors": [
+    "White",
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "white-fruit-print-kurta-set-1.jpg"
+   ],
+   "ref": 97
+  },
+  {
+   "slug": "orange-check-kurta-set",
+   "name": "Orange Check Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "XXL",
+   "colors": [
+    "Orange"
+   ],
+   "fabric": null,
+   "images": [
+    "orange-check-kurta-set-1.jpg",
+    "orange-check-kurta-set-2.jpg"
+   ],
+   "ref": 98
+  },
+  {
+   "slug": "pink-check-kurta-set",
+   "name": "Pink Check Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "XXL",
+   "colors": [
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-check-kurta-set-1.jpg"
+   ],
+   "ref": 99
+  },
+  {
+   "slug": "black-check-kurta-set",
+   "name": "Black Check Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "XL",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "black-check-kurta-set-1.jpg"
+   ],
+   "ref": 100
+  },
+  {
+   "slug": "pink-check-mirror-yoke-kurta-set",
+   "name": "Pink Check Mirror-Yoke Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "L",
+   "colors": [
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-check-mirror-yoke-kurta-set-1.jpg"
+   ],
+   "ref": 101
+  },
+  {
+   "slug": "red-tie-dye-kurta-set",
+   "name": "Red Tie-Dye Kurta Set",
+   "cat": "kurtis",
+   "price": 1500,
+   "top": "XL",
+   "colors": [
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "red-tie-dye-kurta-set-1.jpg",
+    "red-tie-dye-kurta-set-2.jpg"
+   ],
+   "ref": 102
+  },
+  {
+   "slug": "lemon-stripe-applique-kurta-set",
+   "name": "Lemon Stripe Appliqué Kurta Set",
+   "cat": "kurtis",
+   "price": 1400,
+   "top": "XXL",
+   "colors": [
+    "Lemon"
+   ],
+   "fabric": null,
+   "images": [
+    "lemon-stripe-applique-kurta-set-1.jpg"
+   ],
+   "ref": 103
+  },
+  {
+   "slug": "white-cut-work-kurta-set",
+   "name": "White Cut-Work Kurta Set",
+   "cat": "kurtis",
+   "price": 1850,
+   "top": "XXXL",
+   "colors": [
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "white-cut-work-kurta-set-1.jpg"
+   ],
+   "ref": 104
+  },
+  {
+   "slug": "khaki-embellished-kurta-set",
+   "name": "Khaki Embellished Kurta Set",
+   "cat": "kurtis",
+   "price": 2100,
+   "top": "XXL",
+   "colors": [
+    "Khaki"
+   ],
+   "fabric": null,
+   "images": [
+    "khaki-embellished-kurta-set-1.jpg",
+    "khaki-embellished-kurta-set-2.jpg"
+   ],
+   "ref": 106
+  },
+  {
+   "slug": "black-tie-dye-floral-kurta",
+   "name": "Black Tie-Dye Floral Kurta",
+   "cat": "kurtis",
+   "price": 1100,
+   "top": "XL",
+   "colors": [
+    "Black",
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "black-tie-dye-floral-kurta-1.jpg",
+    "black-tie-dye-floral-kurta-2.jpg"
+   ],
+   "ref": 107
+  },
+  {
+   "slug": "multicolour-check-a-line-kurta",
+   "name": "Multicolour Check A-Line Kurta",
+   "cat": "kurtis",
+   "price": 1450,
+   "top": "XXL",
+   "colors": [
+    "Multicolour"
+   ],
+   "fabric": null,
+   "images": [
+    "multicolour-check-a-line-kurta-1.jpg"
+   ],
+   "ref": 109
+  },
+  {
+   "slug": "mustard-print-short-kurta-set",
+   "name": "Mustard Print Short Kurta Set",
+   "cat": "kurtis",
+   "price": 1450,
+   "top": "XXL",
+   "colors": [
+    "Mustard",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "mustard-print-short-kurta-set-1.jpg"
+   ],
+   "ref": 110
+  },
+  {
+   "slug": "white-kurta-with-rust-applique",
+   "name": "White Kurta with Rust Appliqué",
+   "cat": "kurtis",
+   "price": 1350,
+   "top": "XL",
+   "colors": [
+    "White",
+    "Rust"
+   ],
+   "fabric": null,
+   "images": [
+    "white-kurta-with-rust-applique-1.jpg"
+   ],
+   "ref": 111
+  },
+  {
+   "slug": "ivory-and-teal-floral-applique-kurta",
+   "name": "Ivory and Teal Floral Appliqué Kurta",
+   "cat": "kurtis",
+   "price": 1350,
+   "top": "XXL",
+   "colors": [
+    "Ivory",
+    "Teal"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-and-teal-floral-applique-kurta-1.jpg",
+    "ivory-and-teal-floral-applique-kurta-2.jpg"
+   ],
+   "ref": 112
+  },
+  {
+   "slug": "powder-blue-floral-embroidered-kurta",
+   "name": "Powder Blue Floral-Embroidered Kurta",
+   "cat": "kurtis",
+   "price": 1300,
+   "top": "XXL",
+   "colors": [
+    "Powder blue"
+   ],
+   "fabric": null,
+   "images": [
+    "powder-blue-floral-embroidered-kurta-1.jpg",
+    "powder-blue-floral-embroidered-kurta-2.jpg"
+   ],
+   "ref": 113
+  },
+  {
+   "slug": "indigo-mirror-work-kurta",
+   "name": "Indigo Mirror-Work Kurta",
+   "cat": "kurtis",
+   "price": 1650,
+   "top": "XXXL",
+   "colors": [
+    "Indigo"
+   ],
+   "fabric": null,
+   "images": [
+    "indigo-mirror-work-kurta-1.jpg"
+   ],
+   "ref": 114
+  },
+  {
+   "slug": "navy-lotus-print-kurta",
+   "name": "Navy Lotus Print Kurta",
+   "cat": "kurtis",
+   "price": 1200,
+   "top": "L",
+   "colors": [
+    "Navy"
+   ],
+   "fabric": null,
+   "images": [
+    "navy-lotus-print-kurta-1.jpg",
+    "navy-lotus-print-kurta-2.jpg"
+   ],
+   "ref": 115
+  },
+  {
+   "slug": "ivory-brocade-yoke-gown-with-pink-dupatta",
+   "name": "Ivory Brocade-Yoke Gown with Pink Dupatta",
+   "cat": "anarkalis",
+   "price": 4750,
+   "top": "XL",
+   "colors": [
+    "Ivory",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-brocade-yoke-gown-with-pink-dupatta-1.jpg"
+   ],
+   "ref": 116
+  },
+  {
+   "slug": "mustard-embroidered-anarkali-with-dupatta",
+   "name": "Mustard Embroidered Anarkali with Dupatta",
+   "cat": "anarkalis",
+   "price": 2499,
+   "top": "XXL",
+   "colors": [
+    "Mustard"
+   ],
+   "fabric": null,
+   "images": [
+    "mustard-embroidered-anarkali-with-dupatta-1.jpg"
+   ],
+   "ref": 118
+  },
+  {
+   "slug": "lilac-butterfly-embroidered-suit-set",
+   "name": "Lilac Butterfly-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2450,
+   "top": "XXL",
+   "colors": [
+    "Lilac"
+   ],
+   "fabric": null,
+   "images": [
+    "lilac-butterfly-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 119
+  },
+  {
+   "slug": "white-block-print-suit-set",
+   "name": "White Block-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 3100,
+   "top": "XXXL",
+   "colors": [
+    "White",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "white-block-print-suit-set-1.jpg",
+    "white-block-print-suit-set-2.jpg"
+   ],
+   "ref": 121
+  },
+  {
+   "slug": "indigo-block-print-suit-with-schiffli-yoke",
+   "name": "Indigo Block-Print Suit with Schiffli Yoke",
+   "cat": "suit-sets",
+   "price": 1850,
+   "top": "XL",
+   "colors": [
+    "Indigo",
+    "White"
+   ],
+   "fabric": null,
+   "images": [
+    "indigo-block-print-suit-with-schiffli-yoke-1.jpg"
+   ],
+   "ref": 123
+  },
+  {
+   "slug": "mint-block-print-suit-set",
+   "name": "Mint Block-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 2200,
+   "top": "XXL",
+   "colors": [
+    "Mint"
+   ],
+   "fabric": null,
+   "images": [
+    "mint-block-print-suit-set-1.jpg"
+   ],
+   "ref": 125
+  },
+  {
+   "slug": "steel-blue-embroidered-suit-set",
+   "name": "Steel Blue Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 1650,
+   "top": "XXL",
+   "colors": [
+    "Steel blue"
+   ],
+   "fabric": null,
+   "images": [
+    "steel-blue-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 126
+  },
+  {
+   "slug": "ivory-embellished-yoke-suit-with-printed-dupatta",
+   "name": "Ivory Embellished-Yoke Suit with Printed Dupatta",
+   "cat": "suit-sets",
+   "price": 2750,
+   "top": "XXXL",
+   "colors": [
+    "Ivory"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-embellished-yoke-suit-with-printed-dupatta-1.jpg"
+   ],
+   "ref": 127
+  },
+  {
+   "slug": "white-paisley-block-print-suit-set",
+   "name": "White Paisley Block-Print Suit Set",
+   "cat": "suit-sets",
+   "price": 1950,
+   "top": "XL",
+   "colors": [
+    "White",
+    "Red"
+   ],
+   "fabric": null,
+   "images": [
+    "white-paisley-block-print-suit-set-1.jpg",
+    "white-paisley-block-print-suit-set-2.jpg"
+   ],
+   "ref": 128
+  },
+  {
+   "slug": "ivory-tonal-embroidered-suit-set",
+   "name": "Ivory Tonal-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2850,
+   "top": "XXXL",
+   "colors": [
+    "Ivory"
+   ],
+   "fabric": null,
+   "images": [
+    "ivory-tonal-embroidered-suit-set-1.jpg"
+   ],
+   "ref": 129
+  },
+  {
+   "slug": "pink-floral-embroidered-suit-set",
+   "name": "Pink Floral-Embroidered Suit Set",
+   "cat": "suit-sets",
+   "price": 2100,
+   "top": "XL",
+   "colors": [
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "pink-floral-embroidered-suit-set-1.jpg",
+    "pink-floral-embroidered-suit-set-2.jpg"
+   ],
+   "ref": 131
+  },
+  {
+   "slug": "sage-floral-print-suit-set",
+   "name": "Sage Floral Print Suit Set",
+   "cat": "suit-sets",
+   "price": 2250,
+   "top": "XXXL",
+   "colors": [
+    "Sage",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "sage-floral-print-suit-set-1.jpg"
+   ],
+   "ref": 132
+  },
+  {
+   "slug": "plum-embroidered-suit-with-coral-dupatta",
+   "name": "Plum Embroidered Suit with Coral Dupatta",
+   "cat": "suit-sets",
+   "price": 2400,
+   "top": "XXL",
+   "colors": [
+    "Plum",
+    "Coral"
+   ],
+   "fabric": null,
+   "images": [
+    "plum-embroidered-suit-with-coral-dupatta-1.jpg",
+    "plum-embroidered-suit-with-coral-dupatta-2.jpg"
+   ],
+   "ref": 133
+  },
+  {
+   "slug": "royal-blue-suit-with-pink-and-teal-dupatta",
+   "name": "Royal Blue Suit with Pink and Teal Dupatta",
+   "cat": "suit-sets",
+   "price": 2650,
+   "top": "XXL",
+   "colors": [
+    "Royal blue",
+    "Pink"
+   ],
+   "fabric": null,
+   "images": [
+    "royal-blue-suit-with-pink-and-teal-dupatta-1.jpg",
+    "royal-blue-suit-with-pink-and-teal-dupatta-2.jpg"
+   ],
+   "ref": 134
+  }
+ ],
+ "update": [
+  {
+   "slug": "muslin-suit-set-mustard",
+   "price": 1999,
+   "top": "XXL",
+   "images": [
+    "muslin-suit-set-mustard-2.jpg",
+    "muslin-suit-set-mustard-3.jpg"
+   ],
+   "ref": 29
+  },
+  {
+   "slug": "mulcotton-suit-set-kota-dupatta",
+   "price": 1800,
+   "top": "XL",
+   "images": [
+    "mulcotton-suit-set-kota-dupatta-2.jpg"
+   ],
+   "ref": 68
+  },
+  {
+   "slug": "mulcotton-suit-set-kalamkari-dupatta",
+   "price": 2100,
+   "top": "XXL",
+   "images": [
+    "mulcotton-suit-set-kalamkari-dupatta-2.jpg",
+    "mulcotton-suit-set-kalamkari-dupatta-3.jpg"
+   ],
+   "ref": 11
+  },
+  {
+   "slug": "beige-silk-suit-kalamkari-dupatta",
+   "price": 2050,
+   "top": "XXXL",
+   "images": [
+    "beige-silk-suit-kalamkari-dupatta-2.jpg",
+    "beige-silk-suit-kalamkari-dupatta-3.jpg",
+    "beige-silk-suit-kalamkari-dupatta-4.jpg",
+    "beige-silk-suit-kalamkari-dupatta-5.jpg",
+    "beige-silk-suit-kalamkari-dupatta-6.jpg"
+   ],
+   "ref": 34
+  },
+  {
+   "slug": "white-embroidered-kurta-striped-pants",
+   "price": 2250,
+   "top": "XXXL",
+   "images": [
+    "white-embroidered-kurta-striped-pants-2.jpg"
+   ],
+   "ref": 105
+  },
+  {
+   "slug": "black-pichwai-painted-kurta",
+   "price": 1800,
+   "top": "XXL",
+   "images": [
+    "black-pichwai-painted-kurta-2.jpg"
+   ],
+   "ref": 108
+  },
+  {
+   "slug": "red-zari-stripe-suit-gota-dupatta",
+   "price": 3100,
+   "top": "XXXL",
+   "images": [],
+   "ref": 39
+  },
+  {
+   "slug": "purple-zari-stripe-suit-gota-dupatta",
+   "price": 3100,
+   "top": "L",
+   "images": [],
+   "ref": 37
+  }
+ ]
+}

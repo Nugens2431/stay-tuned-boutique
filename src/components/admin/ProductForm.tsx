@@ -7,7 +7,7 @@ import { ImageManager, type Img } from "./ImageManager";
 import { SizeChartEditor } from "./SizeChartEditor";
 import { Card, btnPrimary, btnSecondary, inputCls } from "./ui";
 import { slugify, cn } from "@/lib/utils";
-import { DRESS_ADDONS, SAREE_OPTIONS } from "@/lib/option-presets";
+import { DRESS_ADDONS, KIDS_SIZES, SAREE_OPTIONS } from "@/lib/option-presets";
 import type { CustomOptionGroup } from "@/db/schema";
 
 const toRupees = (g: CustomOptionGroup): Group => ({ ...g, choices: g.choices.map((c) => ({ ...c, priceDelta: c.priceDelta / 100 })) });
@@ -93,7 +93,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
         <Card title="Sizes & customisation">
           <p className="label">Standard sizes</p>
           <div className="flex flex-wrap gap-2">
-            {[...new Set([...PRESET_SIZES, ...sizes])].map((s) => (
+            {[...new Set([...PRESET_SIZES, ...sizes.filter((s) => !KIDS_SIZES.includes(s))])].map((s) => (
               <button type="button" key={s} onClick={() => toggleSize(s)} className={cn("rounded-md border px-3 py-1.5 text-sm", sizes.includes(s) ? "border-deep bg-deep text-ivory" : "border-line bg-white text-deep")}>{s}</button>
             ))}
             <div className="flex">
@@ -101,6 +101,12 @@ export function ProductForm({ initial, categories }: { initial: ProductFormValue
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (sizeInput.trim()) { toggleSize(sizeInput.trim()); setSizeInput(""); } } }} />
               <button type="button" onClick={() => { if (sizeInput.trim()) { toggleSize(sizeInput.trim()); setSizeInput(""); } }} className="rounded-r-md border border-l-0 border-line bg-ivory px-2"><Plus size={14} /></button>
             </div>
+          </div>
+          <p className="label mt-4">Kids sizes (by age)</p>
+          <div className="flex flex-wrap gap-2">
+            {KIDS_SIZES.map((s) => (
+              <button type="button" key={s} onClick={() => toggleSize(s)} className={cn("rounded-md border px-3 py-1.5 text-sm", sizes.includes(s) ? "border-deep bg-deep text-ivory" : "border-line bg-white text-deep")}>{s}</button>
+            ))}
           </div>
           {sizes.length > 0 && (
             <div className="mt-4">

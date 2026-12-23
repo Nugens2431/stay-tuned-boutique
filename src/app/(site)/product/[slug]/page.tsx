@@ -12,8 +12,8 @@ import { RatingLine, ReviewList, ReviewSummaryCard } from "@/components/site/Rev
 import { ReviewForm } from "@/components/site/ReviewForm";
 import { getApprovedReviews, getReviewSummary } from "@/lib/reviews";
 import { SITE_URL } from "@/lib/site";
-import { formatINR } from "@/lib/utils";
 import { toPublicProduct } from "@/lib/product-public";
+import { Price } from "@/components/site/Currency";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
@@ -77,8 +77,8 @@ export default async function ProductPage({ params }: Props) {
             <h1 className="mt-3 text-4xl leading-[1.08] sm:text-5xl">{p.name}</h1>
             {summary.count > 0 && <div className="mt-3"><RatingLine summary={summary} /></div>}
             <p className="mt-4 flex flex-wrap items-baseline gap-3">
-              <span className="text-2xl text-deep">{formatINR(p.price)}</span>
-              {off > 0 && <><span className="text-sm text-muted line-through">{formatINR(p.compareAtPrice!)}</span><span className="bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rich">{off}% off</span></>}
+              <Price paise={p.price} className="text-2xl text-deep" />
+              {off > 0 && <><Price paise={p.compareAtPrice!} className="text-sm text-muted line-through" /><span className="bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rich">{off}% off</span></>}
               {p.isSoldOut && <span className="bg-rich px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.15em] text-ivory">Sold out</span>}
             </p>
             {p.shortDescription && <p className="mt-5 text-[15px] leading-7 text-ink/80">{p.shortDescription}</p>}

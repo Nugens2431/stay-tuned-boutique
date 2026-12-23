@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { X, Minus, Plus } from "lucide-react";
 import { useCart } from "./CartProvider";
-import { cn, formatINR } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { Price } from "@/components/site/Currency";
 
 export function CartDrawer({ freeAbove }: { freeAbove: number }) {
   const { lines, drawerOpen, setDrawerOpen, subtotal, setQty, remove } = useCart();
@@ -25,7 +26,7 @@ export function CartDrawer({ freeAbove }: { freeAbove: number }) {
         </div>
         {freeAbove > 0 && lines.length > 0 && (
           <div className="border-b border-line bg-mist/50 px-6 py-3 text-center text-xs text-deep">
-            {remaining > 0 ? <>Add <b className="font-medium">{formatINR(remaining)}</b> more for free shipping</> : "You’ve unlocked free shipping"}
+            {remaining > 0 ? <>Add <b className="font-medium"><Price paise={remaining} /></b> more for free shipping</> : "You’ve unlocked free shipping"}
           </div>
         )}
         <div className="flex-1 overflow-y-auto px-6">
@@ -55,7 +56,7 @@ export function CartDrawer({ freeAbove }: { freeAbove: number }) {
                     <span className="w-8 text-center text-sm">{l.quantity}</span>
                     <button onClick={() => setQty(l.key, l.quantity + 1)} className="p-2 text-deep" aria-label="Increase quantity"><Plus size={13} /></button>
                   </div>
-                  <span className="text-sm font-medium text-deep">{formatINR(l.unitPrice * l.quantity)}</span>
+                  <span className="text-sm font-medium text-deep"><Price paise={l.unitPrice * l.quantity} /></span>
                 </div>
               </div>
             </div>
@@ -63,7 +64,7 @@ export function CartDrawer({ freeAbove }: { freeAbove: number }) {
         </div>
         {lines.length > 0 && (
           <div className="border-t border-line px-6 py-5">
-            <div className="mb-1 flex justify-between font-serif text-xl text-deep"><span>Subtotal</span><span>{formatINR(subtotal)}</span></div>
+            <div className="mb-1 flex justify-between font-serif text-xl text-deep"><span>Subtotal</span><Price paise={subtotal} /></div>
             <p className="mb-4 text-xs text-muted">Shipping is calculated at checkout.</p>
             <Link href="/checkout" onClick={() => setDrawerOpen(false)} className="btn-primary w-full">Checkout</Link>
             <Link href="/cart" onClick={() => setDrawerOpen(false)} className="mt-3 block text-center text-[11px] uppercase tracking-[0.2em] text-deep underline-offset-4 hover:underline">View bag</Link>

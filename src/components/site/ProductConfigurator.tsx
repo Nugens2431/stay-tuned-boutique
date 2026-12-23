@@ -10,7 +10,8 @@ import { initialOptions, isFreeText, isMulti, isOptionVisible } from "@/lib/opti
 import { CUSTOM_SIZE } from "@/lib/cart-types";
 import { MEASUREMENT_FIELDS } from "@/lib/site";
 import type { CustomOptionGroup, Measurements, SizeChartTable } from "@/db/schema";
-import { cn, formatINR, whatsappLink } from "@/lib/utils";
+import { cn, whatsappLink } from "@/lib/utils";
+import { Price, useMoney } from "@/components/site/Currency";
 
 /** Public product data only — internal stock counts are never sent to the browser. */
 export type ConfiguratorProduct = {
@@ -77,8 +78,9 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
     return lines.join("\n");
   }, [product, sizes.length, size, options, isCustom, measurements, note, productUrl]);
 
+  const { fmt } = useMoney();
   const extra = unit - product.price;
-  const customSummary = extra > 0 ? `+${formatINR(extra)}` : note.trim() ? "Note added" : "Add-ons & changes";
+  const customSummary = extra > 0 ? `+${fmt(extra)}` : note.trim() ? "Note added" : "Add-ons & changes";
 
   const noteBox = product.allowNote ? (
     <label className="block">
@@ -146,7 +148,7 @@ export function ProductConfigurator({ product, whatsapp, productUrl, sizeChart, 
       )}
 
       <div className="space-y-3 border-t border-line pt-7">
-        {unit !== product.price && <p className="flex items-baseline justify-between text-sm text-muted">Total with your options <span className="font-serif text-2xl text-deep">{formatINR(unit)}</span></p>}
+        {unit !== product.price && <p className="flex items-baseline justify-between text-sm text-muted">Total with your options <Price paise={unit} className="font-serif text-2xl text-deep" /></p>}
         <div className="flex items-stretch gap-3">
           <div className="flex items-center border border-line bg-white">
             <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3 py-3 text-deep" aria-label="Decrease quantity"><Minus size={14} /></button>

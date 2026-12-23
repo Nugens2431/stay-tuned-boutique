@@ -9,7 +9,7 @@ import { useSiteConfig } from "./SiteConfig";
 import { ProductConfigurator, type ConfiguratorProduct } from "./ProductConfigurator";
 import { needsChoices } from "./OptionGroups";
 import type { SizeChartTable } from "@/db/schema";
-import { formatINR } from "@/lib/utils";
+import { Price } from "@/components/site/Currency";
 
 /** “Add to bag” / “Buy now” on product cards. Simple pieces go straight in; anything needing a size or option opens a quick view. */
 export function CardActions({ product, sizeChart }: { product: ConfiguratorProduct; sizeChart: SizeChartTable | null }) {
@@ -60,7 +60,7 @@ export function CardActions({ product, sizeChart }: { product: ConfiguratorProdu
                 {product.image && <div className="relative h-24 w-[72px] shrink-0 bg-ivory sm:hidden"><Image src={product.image} alt="" fill sizes="72px" className="object-cover" /></div>}
                 <div className="pr-8">
                   <h2 className="font-serif text-2xl leading-tight text-deep sm:text-3xl">{product.name}</h2>
-                  <p className="mt-1.5 text-lg text-deep">{formatINR(product.price)}</p>
+                  <p className="mt-1.5 text-lg text-deep"><Price paise={product.price} /></p>
                   <Link href={`/product/${product.slug}`} className="mt-1 inline-block text-[11px] uppercase tracking-[0.16em] text-aqua-teal underline-offset-4 hover:underline">View full details</Link>
                 </div>
               </div>

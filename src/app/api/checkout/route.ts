@@ -6,7 +6,7 @@ import { priceCart, CartError } from "@/lib/pricing";
 import { createRazorpayOrder, razorpayEnabled, RazorpayError } from "@/lib/razorpay";
 import { upsertCustomer } from "@/lib/customers";
 import { rateLimit } from "@/lib/rate-limit";
-import { normalizePhone, orderNumber } from "@/lib/utils";
+import { normalizeIntlPhone, normalizePhone, orderNumber } from "@/lib/utils";
 
 export async function POST(req: Request) {
   if (!(await rateLimit("checkout", 10, 60_000))) return NextResponse.json({ error: "Too many attempts. Please wait a minute." }, { status: 429 });
@@ -15,8 +15,9 @@ export async function POST(req: Request) {
   const parsed = checkoutSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Please check your details" }, { status: 400 });
   const { lines, customer, address, notes, marketingOptIn } = parsed.data;
-  const phone = normalizePhone(customer.phone);
-  if (!phone) return NextResponse.json({ error: "Enter a valid 10-digit mobile number" }, { status: 400 });
+  const india = address.country === "India";
+  const phone = india ? normalizePhone(customer.phone) : normalizeIntlPhone(customer.phone);
+  if (!phone) return NextResponse.json({ error: india ? "Enter a valid 10-digit mobile number" : "Enter your mobile number with country code, e.g. +65 8123 4567" }, { status: 400 });
 
   try {
     const cart = await priceCart(lines);

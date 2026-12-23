@@ -5,6 +5,7 @@ import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "./Social
 import { getStockedCategories as getCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
+import { CurrencySelect } from "./Currency";
 
 export async function Footer() {
   const [cats, s] = await Promise.all([getCategories().catch(() => []), getSettings()]);
@@ -73,7 +74,7 @@ export async function Footer() {
       <div className="border-t border-ivory/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-center text-[11px] tracking-[0.12em] text-ivory/50 sm:flex-row sm:text-left">
           <span>© {new Date().getFullYear()} Stay Tuned Boutique, Madurai. All rights reserved.</span>
-          <span>Secure payments by Razorpay</span>
+          <span className="flex items-center gap-4"><CurrencySelect className="text-ivory/70" /><span>Secure payments by Razorpay</span></span>
         </div>
       </div>
     </footer>

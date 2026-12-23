@@ -15,7 +15,8 @@
     "db:import": "tsx scripts/import-products.ts",
     "db:content": "tsx scripts/update-content.ts",
     "db:collection": "tsx scripts/import-collection.ts",
-    "setup": "npm run db:migrate && npm run db:seed && npm run db:import && npm run db:collection && npm run db:content"
+    "setup": "npm run db:migrate && npm run db:seed && npm run db:import && npm run db:collection && npm run db:content && npm run db:stock",
+    "db:stock": "tsx scripts/import-stock.ts"
   },
   "engines": {
     "node": ">=22"

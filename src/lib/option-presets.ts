@@ -8,6 +8,8 @@ const R = (rupees: number) => rupees * 100;
 
 /** Dress / kurta / Anarkali / suit sizes (client reference, Dec 2026). */
 export const DRESS_SIZES = ["XXXS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL"];
+/** Kids wear is sized by age. */
+export const KIDS_SIZES = ["1–2 Yrs", "2–3 Yrs", "3–4 Yrs", "4–5 Yrs", "5–6 Yrs", "6–7 Yrs", "7–8 Yrs", "8–9 Yrs", "9–10 Yrs", "10–11 Yrs", "11–12 Yrs"];
 
 /** “Custom add-ons” — tick any. */
 export const DRESS_ADDONS: CustomOptionGroup = {

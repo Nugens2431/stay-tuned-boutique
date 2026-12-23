@@ -13,6 +13,12 @@ export function normalizePhone(raw: string) {
   return /^[6-9]\d{9}$/.test(d) ? d : null;
 }
 
+/** Overseas numbers: kept in international form (+ and 8–15 digits). Indian numbers use normalizePhone. */
+export function normalizeIntlPhone(raw: string) {
+  const d = raw.replace(/\D/g, "").replace(/^00/, "");
+  return /^\d{8,15}$/.test(d) ? `+${d}` : null;
+}
+
 export function formatINR(paise: number) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: paise % 100 ? 2 : 0 }).format(paise / 100);
 }

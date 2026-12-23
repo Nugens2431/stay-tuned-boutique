@@ -140,3 +140,14 @@
 ## v1.9.1
 - Checkout errors return HTTP 500 (Cloudflare replaced 502 with an HTML page → "Unexpected token '<'").
 - Checkout form tolerates non-JSON responses and shows a readable message with ref HTTP-<status>.
+
+## v2.0 — Dec stock list, local currency, overseas checkout, kids ages (24 Dec 2026)
+- `npm run db:stock` (insert-only, safe to re-run): 111 new pieces from the client's 18–23 Dec WhatsApp list
+  (58 suit sets, 28 kurtis, 25 Anarkalis/gowns), sizes XS up to the size in her caption, her price, 1–3 photos each.
+  14 repeats in the chat / pieces already on the site were skipped; 8 existing pieces updated to her latest price/sizes
+  (+ her new photos on 6 of them). Purple zari suit is the XS–L one; purple pearl-yoke XS–2XL; red zari XS–3XL.
+- Older "unstitched silk material" listings reworded as ready-made (dress materials & sarees unchanged).
+- Kids wear sized by age: 1–2 Yrs … 11–12 Yrs (admin product form has a "Kids sizes" row).
+- Prices shown in the visitor's currency (country from Cloudflare, else browser time zone; switch in the footer).
+  Rates refresh every 12 h. Payment is still charged in INR — checkout shows the exact INR amount.
+- Checkout accepts overseas addresses: country, postal code, optional region, phone with country code.

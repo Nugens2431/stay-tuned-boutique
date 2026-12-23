@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSettings } from "@/lib/settings";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { CurrencyProvider } from "@/components/site/Currency";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getSettings();
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const ad = s.seo.address;
   const phone = s.contact.phone.replace(/\s/g, "");
   return (
+    <CurrencyProvider>
     <CartProvider>
       <SiteConfigProvider value={{ whatsapp: s.contact.whatsapp, siteUrl: SITE_URL, sizeChart: s.sizeChart.rows.length ? s.sizeChart : null }}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-deep focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
@@ -52,5 +54,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         }} />
       </SiteConfigProvider>
     </CartProvider>
+    </CurrencyProvider>
   );
 }
