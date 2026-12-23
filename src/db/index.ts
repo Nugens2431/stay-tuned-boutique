@@ -10,8 +10,10 @@ function makePool() {
   if (!url) throw new Error("DATABASE_URL is not set");
   return new Pool({
     connectionString: url,
-    max: Number(process.env.DB_POOL_MAX ?? 10),
-    idleTimeoutMillis: 20_000,        // drop idle sockets before Supabase/NAT does
+    // Supabase's session pooler allows 15 clients in total. During `next build` several workers run at once
+    // while the live site is still connected, so each build worker gets 2 and the running site 5.
+    max: Number(process.env.DB_POOL_MAX ?? (process.env.NEXT_PHASE === "phase-production-build" ? 2 : 5)),
+    idleTimeoutMillis: 10_000,        // drop idle sockets before Supabase/NAT does
     connectionTimeoutMillis: 10_000,
     keepAlive: true,
     ssl: url.includes("localhost") || url.includes("127.0.0.1") ? undefined : { rejectUnauthorized: false },

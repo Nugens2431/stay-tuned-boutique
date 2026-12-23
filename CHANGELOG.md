@@ -151,3 +151,7 @@
 - Prices shown in the visitor's currency (country from Cloudflare, else browser time zone; switch in the footer).
   Rates refresh every 12 h. Payment is still charged in INR — checkout shows the exact INR amount.
 - Checkout accepts overseas addresses: country, postal code, optional region, phone with country code.
+
+## v2.0.1 — build fix
+- Build failed with "max clients reached in session mode (pool_size 15)". DB pool is now 2 per build worker and
+  5 for the running site (override with DB_POOL_MAX).
